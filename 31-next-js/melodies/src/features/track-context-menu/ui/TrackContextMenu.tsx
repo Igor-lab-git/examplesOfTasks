@@ -1,70 +1,72 @@
 "use client";
-import React, {useEffect, useRef, useState} from 'react';
+import { AddTrackToYourPlaylist } from "@/features/add-track-to-your-playlist";
+import { ReactionButtonLikeOrDislike } from "@/features/reaction-button-like-or-dislike";
+import { PopupMenu } from '@codeshumon/popup-menu';
+import { ButtonTrackContextMenu } from '@/features/button-track-context-menu';
+import { TRACK_MENU_ITEMS, TTypeReaction } from "@/shared/costants/menuItems-config";
+import  { useState } from "react";
+import useBodyScrollLock from "../lib/useBodyScrollLock";
+import { OverlayContextMenu } from "@/shared";
 import style from "./TrackContextMenu.module.scss";
-import {AddTrackToYourPlaylist} from "@/features/add-track-to-your-playlist";
-import {ReactionButtonLike} from "@/features/reaction-button-like";
-interface ICoordinatesButtonMenu {
-    x: number;
-    y: number;
-    isOpenMenu: boolean;
-    trackId: string | null;
-}
+import "../../../styles/base/_globals.scss";
 
 interface ITrackContextMenu {
-    trackId: string
-    menu: ICoordinatesButtonMenu;
-    onClose: () => void;
-}
+    trackId: string;
+    currentUserReaction: boolean;
+};
 
-const TrackContextMenu = ({ trackId, menu, onClose}: ITrackContextMenu) => {
-    const menuRef = useRef<HTMLDivElement>(null);
-    const [newPos, setNewPos] = useState({x: 0, y: 0});
+const TrackContextMenu = ({ trackId, currentUserReaction }: ITrackContextMenu) => {
+    const [isOpenMenu, setIsOpenMenu] = useState(false);
 
-    const handleMouseClick = (e: React.MouseEvent) => {
-        e.stopPropagation();
+    const addToPlaylistProps = {
+        trackId: trackId,
+        ...TRACK_MENU_ITEMS.addToPlayList,
+        stylePopupButton: style.contextPopupButton,
+        stylePopupMenu: style.popupMenu,
     };
 
-    useEffect(() => {
-        if (!menu.isOpenMenu) return;
+    const addToReactionLikeButton = {
+        trackId,
+        ...TRACK_MENU_ITEMS.likeTrack,
+        currentUserReaction: currentUserReaction,
+        stylePopupButton: style.contextPopupButton,
+        stylePopupMenu: style.popupMenu,
+    };
 
-        if (!menuRef.current) return;
+    const addToReactionDislikeButton = {
+        trackId,
+        ...TRACK_MENU_ITEMS.dislikeTrack,
+        currentUserReaction: currentUserReaction,
+        stylePopupButton: style.contextPopupButton,
+        stylePopupMenu: style.popupMenu,
+    };
 
-        let newX = menu.x;
-        let newY = menu.y;
+    useBodyScrollLock(isOpenMenu, "no-scroll");
 
-        const menuRect = menuRef.current.getBoundingClientRect();
-        // Корректировка по горизонтали
-        if (newX + menuRect.width > window.innerWidth) {
-            newX = window.innerWidth - menuRect.width - 10;
-        }
-        if (newX < 0) newX = 10;
+    const handleCloseOverlay = () => {
+        setIsOpenMenu(false)
+    };
 
-        // Корректировка по вертикали
-        if (newY + menuRect.height > window.innerHeight) {
-            newY = (window.innerHeight - menuRect.height - 10);
-        }
-        if (newY < 0) newY = 10;
-
-        setNewPos({ x: newX - menuRect.width / 2, y: newY});
-
-    }, [menu.isOpenMenu, menu.x, menu.y]);
-
-    if(!menu.isOpenMenu) return null;
     return (
-        <div
-            onClick={onClose}
-            className={`${menu.isOpenMenu ? style.overlay : ""}`}>
-            <div
-                onClick={handleMouseClick}
-                ref={menuRef}
-                className={`${style.trackContextMenu}`}
-                style={{position: "fixed", top: newPos.y, left: newPos.x}}>
-                <AddTrackToYourPlaylist trackId={trackId}/>
-                <div >
-                    <ReactionButtonLike trackId={trackId} />
-                    <span>Like</span>
-                </div>
-            </div>
+        <div>
+            <OverlayContextMenu
+                isOpenMenu={isOpenMenu}
+                className={style.overlay}
+                onClose={handleCloseOverlay} />
+            <PopupMenu
+                menuClassName={style.popupMenu}
+                noDefaultStyle={true}
+                position="top-center"
+                aria-label="Контекстное меню"
+                onOpenChange={(open: boolean) => setIsOpenMenu(open)}
+                viewportPadding={10}
+                trigger={
+                    <ButtonTrackContextMenu />
+                }>
+                <ReactionButtonLikeOrDislike {...addToReactionLikeButton} />
+                <ReactionButtonLikeOrDislike {...addToReactionDislikeButton} />
+                <AddTrackToYourPlaylist {...addToPlaylistProps} />
+            </PopupMenu>
         </div>
     )
 };

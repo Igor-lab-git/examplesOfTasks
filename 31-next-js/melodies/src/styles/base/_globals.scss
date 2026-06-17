@@ -6,6 +6,7 @@ html {
   scroll-behavior: smooth;
   height: 100%;
 }
+
 *,
 *::before,
 *::after {
@@ -34,7 +35,7 @@ body {
 }
 
 body.no-scroll {
-  overflow: hidden;
+  overflow: hidden !important;
 }
 
 
@@ -44,17 +45,17 @@ body.no-scroll {
 
 *::-webkit-scrollbar-track {
   background: var(--sb-track-color);
-  border-radius: 1rem;
+  border-radius: rem(16);
 }
 
 *::-webkit-scrollbar-thumb {
   background: var(--burger-color);
-  border-radius: 1rem;
+  border-radius: rem(16);
 }
 
 * {
   scrollbar-width: thin;
- scrollbar-color: var(--burger-color, var(--burger-color)) var(--sb-track-color, #fff);
+  scrollbar-color: var(--burger-color, var(--burger-color)) var(--sb-track-color, #fff);
 }
 
 main {
@@ -125,7 +126,9 @@ ol {
   list-style: none;
 }
 
-dl, dt, dd {
+dl,
+dt,
+dd {
   margin: 0;
   padding: 0;
 }
@@ -142,4 +145,10 @@ button {
   outline: rem(2) dashed var(--color-white);
   outline-offset: rem(4);
   transition-duration: 0s !important;
+}
+
+.popup-menu-wrapper,
+.popup-menu-wrapper > div {
+    display: block !important;
+    width: 100% !important;
 }

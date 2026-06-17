@@ -1,3 +1,23 @@
+# Шаг 1: Ты добавил продукты в админке (через браузер)
+# Шаг 2: Делаешь дамп свежих данных
+docker exec -t postgres pg_dump -U postgres cyber_store --data-only > server/db-init/products.sql
+
+# Шаг 3: Проверяешь, что файл создался и там есть данные
+ls -la server/db-init/products.sql
+head -20 server/db-init/products.sql
+
+# Шаг 4: Добавляешь в Git
+git add server/db-init/products.sql
+git commit -m "Add new products: iPhone 15, Samsung S24"
+git push
+
+# Приложение работает (docker-compose up -d)
+# Ты добавил продукты в админке
+# Делаешь дамп ПРЯМО СЕЙЧАС:
+
+docker exec -t postgres pg_dump -U postgres cyber_store --data-only > server/db-init/products.sql
+
+
 🏗️ FSD (Feature-Sliced Design) для интернет-магазина
 Вот структура FSD для вашего магазина с брендами, типами устройств и админкой:
 

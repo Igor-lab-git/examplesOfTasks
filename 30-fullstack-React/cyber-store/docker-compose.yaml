@@ -40,6 +40,7 @@ services:
       - 5432:5432
     volumes:
       - ./data:/var/lib/postgresql/data
+      - ./server/db-init:/docker-entrypoint-initdb.d   # ← ДОБАВЬ ЭТУ СТРОКУ
 
   pgadmin:
     container_name: pgadmin
@@ -52,3 +53,48 @@ services:
       - PGADMIN_LISTEN_PORT=8080
       - PGADMIN_DEFAULT_EMAIL=admin@srv.pg
       - PGADMIN_DEFAULT_PASSWORD=admin@srv.pgPass
+
+ # ===== НУЖНО ДОБАВИТЬ =====
+  
+  # БЭКЕНД (Express)
+  backend:
+    build: ./server                    # ← папка с твоим Express
+    container_name: cyber_store_backend
+    restart: always
+    ports:
+      - "5000:5000"                    # ← порт, на котором работает бэк
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=qwerty
+      - POSTGRES_DB=cyber_store
+      - POSTGRES_PORT=5432
+      - PORT=5000
+    depends_on:
+      - postgres
+    volumes:
+      - ./server:/app                  # для разработки (код на хосте)
+      - /app/node_modules              # том для node_modules
+    working_dir: /app
+
+  # ФРОНТЕНД (Next.js)
+  frontend:
+    build: ./client/cyber_store                    # ← папка с твоим Next.js
+    container_name: cyber_store_frontend
+    restart: always
+    ports:
+      - "5173:5173"                    # ← порт фронтенда
+    environment:
+      - VITE_API_URL=http://backend:5000
+    depends_on:
+      - backend
+    volumes:
+      - ./client/cyber_store:/app                  # для разработки
+      - /app/node_modules
+      - /app/.next                     # том для сборки Next.js
+
+volumes:
+  postgres_data:
+  backend_node_modules:
+  frontend_node_modules:
+  frontend_next:      

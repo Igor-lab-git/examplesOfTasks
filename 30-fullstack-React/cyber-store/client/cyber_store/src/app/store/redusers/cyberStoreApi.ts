@@ -17,7 +17,8 @@ import type {
     TTypeCreateResponse
 } from "../../../shared/types";
 
-const BASE_URL = import.meta.env.VITE_API_URL;
+// const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const BASE_URL = 'http://localhost:5000'; 
 
 const cyberStoreApi = createApi({
     reducerPath: 'cyberStoreApi',
@@ -35,7 +36,7 @@ const cyberStoreApi = createApi({
     tagTypes: ["NewDevices", "Types", "Brands"],
     endpoints: (builder) => ({
         getAllDevices: builder.query<TAllDevicesResponse, {limit?: number, page?: number}>({
-            query: ({limit, page}) => `/api/device?limit=${limit || 9}&page=${page || 1}`,
+            query: ({limit, page}) => `api/device?limit=${limit || 9}&page=${page || 1}`,
             providesTags: ["NewDevices"],
         }),
         getOneDevicesById: builder.query<TGetOneDevicesByIdResponse, number>({

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "cross-env DEBUG=express-app2:* nodemon ./bin/www",
     "start": "node ./bin/www",
     "devWin": "set DEBUG=express-app2:* && nodemon ./bin/www",
     "devCross": "cross-env DEBUG=express-app2:* nodemon ./bin/www",

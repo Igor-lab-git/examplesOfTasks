@@ -1,13 +1,13 @@
 "use client";
-import React from 'react'
+import React, { useRef } from 'react'
 import style from "./ButtonTrackContextMenu.module.scss";
 
-interface IButtonTrackContextMenu {
-    trackId: string;
-    openMenu: (x: number, y: number, trackId: string) => void;
-}
+// interface IButtonTrackContextMenu {
+//     trackId: string;
+//     openMenu: (button: React.RefObject<HTMLButtonElement | null>, id: string) => void;
+// }
 
-const ButtonTrackContextMenu = ({trackId, openMenu}: IButtonTrackContextMenu) => {
+const ButtonTrackContextMenu = () => {
 
     return (
         <button
@@ -16,7 +16,6 @@ const ButtonTrackContextMenu = ({trackId, openMenu}: IButtonTrackContextMenu) =>
             aria-hidden="true"
             aria-live="off"
             type="button"
-            onClick={(e) => openMenu( e.clientX, e.clientY, trackId )}
             className={`btn-reset ${style.buttonContextUi}`}>
             <span className={style.buttonLine}></span>
             <span className={style.buttonLine}></span>

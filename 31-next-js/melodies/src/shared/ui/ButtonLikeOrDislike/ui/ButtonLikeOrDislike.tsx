@@ -1,21 +1,48 @@
-"use client"
-import React from 'react';  
+"use client";
+import { TTypeReaction } from "@/shared/costants/menuItems-config";
 import Image from "next/image";
-import iconEmptyLikeButton from "../../../assets/icons/like-button/icon-empty-like-button.svg";
-import iconFillLikeButton from "../../../assets/icons/like-button/icon-fill-like-button.svg";
 
 interface IButtonLikeOrDislike {
-    isSuccess: boolean;
+    istActiveButton: boolean;
+    iconLikeOff?: string;
+    iconLikeOn?: string;
+    isContextMenu?: boolean;
+    typeReactionButton?: TTypeReaction
 };
 
-const ButtonLikeOrDislike = ({isSuccess}: IButtonLikeOrDislike) => {
+const ButtonLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, iconLikeOn, typeReactionButton}: IButtonLikeOrDislike) => {
+
+    if (isContextMenu && iconLikeOff && iconLikeOn && typeReactionButton === "like") {
+        return (
+            <div>
+                <Image
+                    src={istActiveButton ? iconLikeOn : iconLikeOff}
+                    alt={"icon-like"}
+                    width={20}
+                    height={20} />
+            </div>
+        )
+    } else if(isContextMenu && iconLikeOff && iconLikeOn && typeReactionButton === "dislike") {
+        return (
+            <div>
+                <Image
+                    src={!istActiveButton ? iconLikeOn : iconLikeOff}
+                    alt={"icon-like"}
+                    width={20}
+                    height={20} />
+            </div>
+        )
+    };
+
     return (
         <div>
-            <Image
-                src={isSuccess ? iconFillLikeButton: iconEmptyLikeButton}
-                alt={"icon-like"}
-                width={25}
-                height={25} />
+            {!isContextMenu && iconLikeOff && iconLikeOn && (
+                <Image
+                    src={istActiveButton ? iconLikeOn : iconLikeOff}
+                    alt={"icon-like"}
+                    width={25}
+                    height={25} />
+            )}
         </div>
     )
 };

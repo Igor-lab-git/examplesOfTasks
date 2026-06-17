@@ -40,6 +40,13 @@ export const melodiesStoreApi = createApi({
                 ...(result?.data?.map((track) => ({ type: 'Tracks' as const, id: track.id })) ?? [])
             ]
         }),
+        getDetailsTrack: builder.query<TTracksPublicResponse, { trackId: string }>({
+            query: ({trackId}) => `playlists/tracks/${trackId}`,
+            // providesTags: (result) => [
+            //     { type: 'Tracks' as const, id: 'LIST' },
+            //     ...(result?.data?.map((track) => ({ type: 'Tracks' as const, id: track.id })) ?? [])
+            // ]
+        }),
         getPlaylistsPublic: builder.query<TTracksPublicResponse, void>({
             query: () => `playlists`
         }),
@@ -166,6 +173,7 @@ export const melodiesStoreApi = createApi({
 export const {
     useGetTrendingSongsQuery,
     useGetPlaylistsPublicQuery,
+    useGetDetailsTrackQuery,
     useLoginMutation,
     useLogoutMutation,
     useGetAllYourPlaylistsQuery,

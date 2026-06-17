@@ -1,0 +1,69 @@
+"use client";
+import { useState } from 'react'
+import { ButtonLikeOrDislike } from "@/shared/ui/ButtonLikeOrDislike";
+import useToggleReactionTrack from '../model/useToggleReactionTrack';
+import { TTypeReaction } from '@/shared/costants/menuItems-config';
+
+export interface IReactionButtonLike {
+    trackId: string;
+    currentUserReaction: boolean;
+    isContextMenu?: boolean;
+    label?: string;
+    iconLikeOff?: string;
+    iconLikeOn?: string;
+    stylePopupButton?: string;
+    typeReactionButton: TTypeReaction;
+};
+
+const ReactionButtonLikeOrDislike = ({
+    trackId,
+    currentUserReaction,
+    isContextMenu,
+    label,
+    iconLikeOff,
+    iconLikeOn,
+    stylePopupButton,
+    typeReactionButton }: IReactionButtonLike) => {
+
+    const reactionToggle = useToggleReactionTrack(typeReactionButton);
+    const [istActiveButton, setIsActiveButton] = useState<boolean>(currentUserReaction);
+
+    const handleToggleLike = async () => {
+        const wasLiked = istActiveButton;
+        setIsActiveButton(prev => !prev);
+        let res = null;
+        try {
+            res = await reactionToggle({ trackId }).unwrap();
+        } catch (e) {
+            console.log(e);
+            console.log(res, "istActiveButton");
+            setIsActiveButton(wasLiked);
+        }
+    };
+
+    // console.log(isLoading, isSuccess, "ReactionButtonLike")
+    return (
+        <>
+            <button
+                className={`${stylePopupButton}`}
+                type={"button"}
+                title={"like or dislike"}
+                aria-label="Лайкнуть трек"
+                onClick={handleToggleLike}>
+                <ButtonLikeOrDislike
+                    istActiveButton={istActiveButton}
+                    iconLikeOff={iconLikeOff}
+                    iconLikeOn={iconLikeOn}
+                    typeReactionButton={typeReactionButton}
+                    isContextMenu={isContextMenu} />
+                {isContextMenu && (
+                    <span>{label}</span>
+                )}
+            </button>
+        </>
+
+    )
+};
+
+export default ReactionButtonLikeOrDislike;
+

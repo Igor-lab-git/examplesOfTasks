@@ -5,10 +5,7 @@ import TrackReleaseDate from "@/entities/track/ui/TrackReleaseDate";
 import TrackTime from "@/entities/track/ui/TrackTime";
 // import PlayAndPauseButton from "@/features/player/ui/PlayAndPauseButton";
 import useSelectedTrackToPlayer from "@/features/player/lib/hooks/useSelectedTrackToPlayer";
-import {useGetAllYourPlaylistsQuery} from "@/store/redusers/melodiesStoreApi";
-import {QueryActionCreatorResult} from "@reduxjs/toolkit/query";
 import style from "./Track.module.scss";
-import {ButtonTrackContextMenu} from "@/features/button-track-context-menu";
 
 interface ITrackComponent {
     track: ITrack;
@@ -17,32 +14,18 @@ interface ITrackComponent {
     currentIndex: number;
     likeButton?: React.ReactNode;
     trackContextMenu?: React.ReactNode;
-    openMenu: (x: number, y: number, trackId: string) => void;
 };
 
-const Track = ({track, queue, trackNumber, currentIndex, likeButton, trackContextMenu, openMenu}: ITrackComponent) => {
+const Track = ({ track, queue, trackNumber, currentIndex, likeButton, trackContextMenu}: ITrackComponent) => {
 
     const { handlePlayAndPauseTrack, isCurrentTrack } = useSelectedTrackToPlayer(track, queue, currentIndex);
 
     // console.log(track, "Track");
 
-    const { data: dataYourPlaylistsQ } = useGetAllYourPlaylistsQuery();
-
-    // const [addTrack, {isLoading: isLoadingAddTrack}] = useAddTrackToMyPlaylistMutation();
 
     // console.log(data, "useGetTrendingSongsQuery");
 
     // console.log(dataYourPlaylistsQ, "useGetTrendingSongsQuery");
-
-    // const handleAddTrack = async (playlistId: string, songId: string) => {
-    //     try {
-    //         const res = await addTrack({playlistId: playlistId, trackId: songId});
-    //         console.log(res, "handleAddTrack")
-    //     } catch (e) {
-    //         console.error(e);
-    //         console.error('Не удалось добавить трек');
-    //     }
-    // };
     // console.log(track.attributes.currentUserReaction, "track.attributes.currentUserReaction")
     return (
         <li className={style.trackItem}>
@@ -67,24 +50,7 @@ const Track = ({track, queue, trackNumber, currentIndex, likeButton, trackContex
                         {trackContextMenu}
                     </div>
                 </div>
-                <ButtonTrackContextMenu
-                    trackId={track.id}
-                    openMenu={openMenu}/>
-
             </div>
-
-            {/*<button>add track to my playlist</button>*/}
-
-            {/*<ul>*/}
-            {/*    {dataYourPlaylistsQ && dataYourPlaylistsQ.data.map((playlist) => (*/}
-            {/*        <li key={playlist.id}>*/}
-            {/*            <button*/}
-            {/*                onClick={() => handleAddTrack(playlist.id, track.id)}>*/}
-            {/*                {isLoadingAddTrack ? 'Добавление...' : playlist.attributes.title}*/}
-            {/*            </button>*/}
-            {/*        </li>*/}
-            {/*    ))}*/}
-            {/*</ul>*/}
         </li>
     )
 };

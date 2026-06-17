@@ -6,14 +6,42 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1000;
+  z-index: 50;
+  background-color: rgba($color: #000000, $alpha: 0.2);
   transition-duration: var(--transition-duration);
 }
 
-.trackContextMenu {
-  width: rem(180);
-  height: rem(250);
-  overflow: hidden;
-  background-color: gray;
-  transition-duration: var(--transition-duration);
+.popupMenu.popupMenu {
+  min-width: rem(250);
+  width: rem(250);
+  display: flex;
+  background-color: #000;
+  border-radius: rem(8);
+  padding: rem(8);
+  opacity: 0.8;
+  border: none;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.contextPopupButton {
+  @include fluid-text(18, 16);
+
+  max-height: rem(36);
+  width: 100%;
+  padding: rem(6);
+  display: flex;
+  align-items: center;
+  column-gap: rem(10);
+  color: var(--color-gray-3);
+
+  @include hover {
+    border-radius: rem(8);
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+
+    img {
+      filter: brightness(0) invert(1);
+    }
+  }
 }
