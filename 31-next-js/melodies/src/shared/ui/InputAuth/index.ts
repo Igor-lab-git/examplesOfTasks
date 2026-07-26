@@ -1,0 +1,1 @@
+export { default as InputAuth } from "./ui/InputAuth";

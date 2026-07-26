@@ -1,5 +1,4 @@
 'use client';
-import React, { useRef } from 'react';
 import TrackImage from "@/entities/track/ui/TrackImage";
 import {TrackInfo} from "@/entities/track/ui/TrackInfo";
 import TrackProgress from "@/features/player/ui/TrackProgress";
@@ -10,6 +9,7 @@ import {RootState} from "@/store/store";
 import usePlayerControls from "@/features/player/lib/hooks/usePlayerControls";
 import useAudioEvents from "@/features/player/lib/hooks/useAudioEvents";
 import useAudioSyncTrackControl from "@/features/player/lib/hooks/useAudioSyncTrackControl";
+import { useRef } from "react";
 import style from "./Player.module.scss";
 
 const Player = () => {
@@ -45,7 +45,8 @@ const Player = () => {
         <div className={style.player}>
             <div className={style.playerContainerInner}>
                 <div className={style.containerInfo}>
-                    <TrackImage image={activeTrack?.attributes?.images?.main[0]?.url}/>
+                    <TrackImage 
+                        image={activeTrack?.attributes?.images?.main[0]?.url}/>
                     <TrackInfo
                         executor={activeTrack?.relationships?.artists?.data[0]?.type}
                         nameTrack={activeTrack.attributes.title}/>

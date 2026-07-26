@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import {useGetAllYourPlaylistsQuery, useGetPlaylistsPublicQuery} from "@/store/redusers/melodiesStoreApi";
+import {useGetAllYourPlaylistsQuery, useGetPlaylistsPublicQuery} from "@/store/reducers/melodiesStoreApi";
 
 const PlayListsPublic = () => {
     const { data, isLoading } = useGetPlaylistsPublicQuery();
@@ -8,7 +8,7 @@ const PlayListsPublic = () => {
     // console.log(data);
 
 
-    if(isLoading) return <h2>Loading...</h2>
+    // if(isLoading) return <h2>Loading...</h2>
     return (
         <div>
             <ul>

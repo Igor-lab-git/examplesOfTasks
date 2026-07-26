@@ -1,0 +1,29 @@
+@use "../../../../styles/helpers/" as *;
+
+.spinnerWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: rem(5);
+
+  .spinner {
+    display: inline-block;
+    width: rem(18);
+    height: rem(18);
+    border: rem(2) solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--color-white);
+    animation: spin 0.8s linear infinite;
+  }
+
+  .spinnerText {
+    font-size: 14px;
+    color: var(--color-white);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

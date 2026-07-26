@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import {IWidgetTitle} from "@/shared/costants/widgets-config";
+import {IWidgetTitle} from "@/shared/constants/widgets-config";
 import style from "./CategoryWithLink.module.scss";
 import {ButtonViewAll} from "@/shared/ui/ButtonViewAll";
 

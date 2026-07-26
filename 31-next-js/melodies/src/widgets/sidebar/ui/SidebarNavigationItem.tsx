@@ -1,17 +1,18 @@
 "use client"
-import React from 'react'
 import Link from "next/link";
 import Image from "next/image";
-import {INavLink} from "@/shared/costants/navigation";
-import style from "./Sidebar.module.scss";
+import {INavLink} from "@/shared/constants/navigation";
 import {usePathname} from "next/navigation";
+import style from "./Sidebar.module.scss";
+import { useAppSelector } from "@/store/hooks/hooks";
 
 interface ISidebarNavigationItem {
-    link: INavLink
+    link: INavLink;
 };
 
 const SidebarNavigationItem = ({link}: ISidebarNavigationItem) => {
     const pathName = usePathname();
+    const isOpen = useAppSelector(state => state.sidebar.isOpen);
 
     // console.log(pathName, "activePage");
     return (
@@ -22,11 +23,12 @@ const SidebarNavigationItem = ({link}: ISidebarNavigationItem) => {
                 <Link className={`${style.navigationLink}`} href={link.href}>
                     {link?.icon && (
                     <Image
-                        className={style.navigationLinkImage}
+                        className={`${style.navigationLinkImage} ${!isOpen ? style.open : ""}`}
                         src={link.icon}
                         alt={link.label || "icon"}/>
                     )}
-                    <span className={style.navigationLabel}>{link.label}</span>
+                    {isOpen ? <span className={style.navigationLabel}>{link.label}</span> : null}
+                    
                 </Link>
             </li>
         </>

@@ -1,5 +1,5 @@
 import React, {useEffect} from "react";
-import {setCurrentTimes, setDuration} from "@/store/redusers/playerSlice";
+import {setCurrentTimes, setDuration} from "@/store/reducers/playerSlice";
 import {useDispatch} from "react-redux";
 
 const useAudioEvents = (audioRef: React.RefObject<HTMLAudioElement | null>, trackUrl?: string) => {

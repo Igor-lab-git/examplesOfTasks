@@ -1,0 +1,55 @@
+@use "../../../styles/helpers/" as *;
+
+.dropdownMenu {
+
+    .dropdownMenuHeader {
+        padding: rem(15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: rem(5);
+
+        .userDisplayName {
+            @include fluid-text(18, 16);
+
+            font-weight: 600;
+            color: var(--color-white-alt);
+        }
+    }
+
+    .dropdownListNavigation {
+        display: flex;
+        flex-direction: column;
+        
+        .userMenuItem {
+            padding: rem(8) rem(12);
+            transition: var(--transition-duration);
+
+            @include hover {
+                background-color: var(--color-gray-1);
+
+                .buttonOrLinkItem {
+                    color: var(--color-white);
+
+                    img {
+                        filter: brightness(0) invert(1);
+                    }
+                }
+            }
+
+            .buttonOrLinkItem {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                column-gap: rem(7);
+                color: var(--color-gray-3);
+                transition: var(--transition-duration);
+
+                img {
+                    transition: var(--transition-duration);
+                }
+            }
+        }
+
+    }
+}

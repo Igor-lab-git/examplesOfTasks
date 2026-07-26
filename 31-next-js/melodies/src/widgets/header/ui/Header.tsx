@@ -1,7 +1,6 @@
-import React from 'react'
 import {SearchInput} from "@/features/searchInputHeader";
 import HeaderNavigation from "@/widgets/header/ui/HeaderNavigation";
-import {AuthControls} from "@/features/auth";
+import HeaderUserControls from "./HeaderUserControls";
 import style from "./Header.module.scss";
 
 const Header = () => {
@@ -9,7 +8,7 @@ const Header = () => {
         <div className={style.headerContainer}>
             <SearchInput />
             <HeaderNavigation />
-            <AuthControls />
+            <HeaderUserControls />
         </div>
     )
 };

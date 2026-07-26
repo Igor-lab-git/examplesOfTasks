@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
                 port: '',
                 pathname: '/apihub-spotifun/Video/**',  // ← добавить
             },
+            {
+                protocol: 'https',
+                hostname: 'i.ibb.co',
+            },
         ],
     },
 };

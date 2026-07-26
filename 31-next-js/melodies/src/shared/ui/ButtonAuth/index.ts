@@ -1,0 +1,1 @@
+export { default as ButtonAuthForm } from "./ui/ButtonAuthForm";

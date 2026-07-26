@@ -1,0 +1,31 @@
+@use "../../../styles/helpers" as *;
+
+.trackItemTrackSkeleton {
+  padding: rem(7) rem(10);
+  display: flex;
+  justify-content: space-between;
+  column-gap: rem(25);
+  border-radius: rem(6);
+  // cursor: pointer;
+  background-color: var(--color-gray-1);
+
+  .trackIndexNumber {
+    width: rem(25);
+    display: flex;
+    align-items: center;
+  }
+
+
+  .wrapperTrackBody {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+
+    .commonControlsBar {
+      display: flex;
+      justify-content: end;
+      column-gap: rem(20);
+    }
+  }
+}

@@ -1,11 +1,12 @@
 import React from 'react'
 import TrackCard from "@/entities/track/ui/TrackCard";
-import {ITrack} from "@/store/types/tracksPublic";
+import { ITrack } from "@/store/types/tracksPublic";
 import TrackReleaseDate from "@/entities/track/ui/TrackReleaseDate";
 import TrackTime from "@/entities/track/ui/TrackTime";
 // import PlayAndPauseButton from "@/features/player/ui/PlayAndPauseButton";
 import useSelectedTrackToPlayer from "@/features/player/lib/hooks/useSelectedTrackToPlayer";
 import style from "./Track.module.scss";
+
 
 interface ITrackComponent {
     track: ITrack;
@@ -16,7 +17,7 @@ interface ITrackComponent {
     trackContextMenu?: React.ReactNode;
 };
 
-const Track = ({ track, queue, trackNumber, currentIndex, likeButton, trackContextMenu}: ITrackComponent) => {
+const Track = ({ track, queue, trackNumber, currentIndex, likeButton, trackContextMenu }: ITrackComponent) => {
 
     const { handlePlayAndPauseTrack, isCurrentTrack } = useSelectedTrackToPlayer(track, queue, currentIndex);
 
@@ -37,15 +38,15 @@ const Track = ({ track, queue, trackNumber, currentIndex, likeButton, trackConte
                 <TrackCard
                     track={track}
                     togglePlay={handlePlayAndPauseTrack}
-                    isPlaying={isCurrentTrack}/>
+                    isPlaying={isCurrentTrack} />
                 <TrackReleaseDate
                     releaseDate={track.attributes?.publishedAt}
-                    addedAtTrack={track.attributes?.addedAt}/>
+                    addedAtTrack={track.attributes?.addedAt} />
                 <div className={style.commonControlsBar}>
                     <div className={style.likeTrackButton}>
                         {likeButton}
                     </div>
-                    <TrackTime duration={track?.attributes?.duration}/>
+                    <TrackTime duration={track?.attributes?.duration} />
                     <div>
                         {trackContextMenu}
                     </div>

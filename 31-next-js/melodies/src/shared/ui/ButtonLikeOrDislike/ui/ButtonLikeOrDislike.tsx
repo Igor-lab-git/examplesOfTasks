@@ -1,5 +1,5 @@
 "use client";
-import { TTypeReaction } from "@/shared/costants/menuItems-config";
+import { TTypeReaction } from "@/shared/constants/menuItems-config";
 import Image from "next/image";
 
 interface IButtonLikeOrDislike {
@@ -10,7 +10,7 @@ interface IButtonLikeOrDislike {
     typeReactionButton?: TTypeReaction
 };
 
-const ButtonLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, iconLikeOn, typeReactionButton}: IButtonLikeOrDislike) => {
+const ButtonLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, iconLikeOn, typeReactionButton }: IButtonLikeOrDislike) => {
 
     if (isContextMenu && iconLikeOff && iconLikeOn && typeReactionButton === "like") {
         return (
@@ -22,7 +22,7 @@ const ButtonLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, icon
                     height={20} />
             </div>
         )
-    } else if(isContextMenu && iconLikeOff && iconLikeOn && typeReactionButton === "dislike") {
+    } else if (isContextMenu && iconLikeOff && iconLikeOn && typeReactionButton === "dislike") {
         return (
             <div>
                 <Image

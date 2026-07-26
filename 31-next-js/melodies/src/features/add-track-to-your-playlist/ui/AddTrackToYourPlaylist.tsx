@@ -1,6 +1,6 @@
 "use client";
-import React, { useState } from 'react'
-import { useAddTrackToMyPlaylistMutation, useGetAllYourPlaylistsQuery } from "@/store/redusers/melodiesStoreApi";
+import { useState } from 'react'
+import { useAddTrackToMyPlaylistMutation, useGetAllYourPlaylistsQuery } from "@/store/reducers/melodiesStoreApi";
 import style from "./AddTrackToYourPlaylist.module.scss"
 import { PopupMenu } from '@codeshumon/popup-menu';
 import { ContextPopupButton } from '@/shared/ui/ContexMenutPopupButton';
@@ -22,7 +22,7 @@ const AddTrackToYourPlaylist = ({ trackId, label, icon, iconSubpopup, stylePopup
     const handleAddTrackToYourPlaylist = async (trackId: string, playlistId: string) => {
         try {
             const res = await addTrack({ playlistId, trackId });
-            console.log(res, "handleAddTrackToYourPlaylist")
+            // console.log(res, "handleAddTrackToYourPlaylist")
         } catch (e) {
             console.error(e);
         }

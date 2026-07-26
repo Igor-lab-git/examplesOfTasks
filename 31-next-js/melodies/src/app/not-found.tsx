@@ -1,4 +1,3 @@
-import React from 'react';
 import logoMelodiesIcon from "../shared/assets/icons/logo/logo-image-login.svg"
 import Image from "next/image";
 import Link from "next/link";

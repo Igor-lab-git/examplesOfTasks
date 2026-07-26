@@ -1,0 +1,49 @@
+@use "../../../../styles/helpers/" as *;
+
+.avatarWrapper {
+    --color-blue: #4a90d9;
+
+    position: relative;
+    display: inline-block;
+    border-radius: 50%;
+    padding: 2px;
+    background: transparent;
+    transition: background 0.3s;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        padding: rem(3);
+        background: transparent;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        transition: background 0.3s;
+    }
+
+    &.loading::before {
+        background: conic-gradient(from 0deg,
+                var(--color-blue) 140deg,
+                var(--color-pink) 180deg,
+                var(--color-pink) 180deg,
+                var(--color-blue) 360deg);
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    &.hasLoad {
+        border: 2px solid var(--color-pink);
+    }
+}

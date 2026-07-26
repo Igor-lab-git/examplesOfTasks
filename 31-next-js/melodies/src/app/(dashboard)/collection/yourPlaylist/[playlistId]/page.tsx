@@ -1,4 +1,3 @@
-import React from 'react'
 import PlaylistDetail from "@/features/yourPlaylistLink/ui/PlaylistDetail";
 
 interface PlaylistPageProps {
@@ -11,7 +10,7 @@ const YourPlayListPage = async ({params}: PlaylistPageProps) => {
 
     const { playlistId  } = await params;
 
-    console.log(await params, "params");
+    // console.log(await params, "params");
 
     return (
         <div>

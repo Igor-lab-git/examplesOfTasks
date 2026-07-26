@@ -6,7 +6,7 @@ import {
     setToggleMute,
     setVolume,
     togglePlaying
-} from "@/store/redusers/playerSlice";
+} from "@/store/reducers/playerSlice";
 import React, {RefObject} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@/store/store";

@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { ButtonLikeOrDislike } from "@/shared/ui/ButtonLikeOrDislike";
 import useToggleReactionTrack from '../model/useToggleReactionTrack';
-import { TTypeReaction } from '@/shared/costants/menuItems-config';
+import { TTypeReaction } from '@/shared/constants/menuItems-config';
 
 export interface IReactionButtonLike {
     trackId: string;
@@ -36,7 +36,7 @@ const ReactionButtonLikeOrDislike = ({
             res = await reactionToggle({ trackId }).unwrap();
         } catch (e) {
             console.log(e);
-            console.log(res, "istActiveButton");
+            // console.log(res, "istActiveButton");
             setIsActiveButton(wasLiked);
         }
     };
@@ -48,7 +48,7 @@ const ReactionButtonLikeOrDislike = ({
                 className={`${stylePopupButton}`}
                 type={"button"}
                 title={"like or dislike"}
-                aria-label="Лайкнуть трек"
+                aria-label="like a track"
                 onClick={handleToggleLike}>
                 <ButtonLikeOrDislike
                     istActiveButton={istActiveButton}

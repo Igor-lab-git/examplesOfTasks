@@ -1,0 +1,22 @@
+@use "../../../styles/helpers/" as *;
+
+.modal {
+    position: fixed;
+    top: 10%;
+    right: 0;
+    width: 30vw;
+    height: 80vh;
+    margin-right: 20px;
+    transform: translateX(35vw);
+    transition-duration: var(--transition-duration);
+    transition: transform 0.5s ease;
+    background-color: #000;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.modal.show {
+    transform: translateX(0);
+    right: 0;
+    opacity: 1;
+}

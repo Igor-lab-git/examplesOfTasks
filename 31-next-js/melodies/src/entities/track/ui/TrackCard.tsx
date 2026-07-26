@@ -1,4 +1,3 @@
-import React from 'react'
 import TrackImage from "@/entities/track/ui/TrackImage";
 import {TrackInfo} from "@/entities/track/ui/TrackInfo";
 import {ITrack} from "@/store/types/tracksPublic";
@@ -18,6 +17,7 @@ const TrackCard = ({track, togglePlay, isPlaying}: ITrackCard) => {
                 togglePlay={togglePlay}
                 isPlaying={isPlaying}/>
             <TrackInfo
+                trackId={track.id}
                 executor={track?.relationships?.artists?.data[0]?.type}
                 nameTrack={track?.attributes?.title} />
         </div>

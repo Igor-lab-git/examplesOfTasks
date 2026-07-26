@@ -1,0 +1,38 @@
+@use "../../../../styles/helpers/" as *;
+
+
+&.primary {
+    background: #4a90d9;
+    color: #fff;
+
+    @include hover {
+        background: #357abd;
+    }
+}
+
+&.secondary {
+    background: #333;
+    color: #fff;
+
+    @include hover {
+        background: #444;
+    }
+}
+
+&.large {
+    @include fluid-text(16, 14);
+
+    padding: rem(10) rem(16);
+}
+
+&.middle {
+    @include fluid-text(14, 12);
+
+    padding: rem(6) rem(9);
+}
+
+&.small {
+    @include fluid-text(12, 10);
+
+    padding: rem(3) rem(6);
+}

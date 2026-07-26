@@ -1,5 +1,4 @@
-import React from 'react'
-import {NAVIGATION_HEADER_LINKS} from "@/shared/costants/navigation";
+import {NAVIGATION_HEADER_LINKS} from "@/shared/constants/navigation";
 import HeaderNavigationItem from "@/widgets/header/ui/HeaderNavigationItem";
 import style from "./HeaderNavigation.module.scss"
 

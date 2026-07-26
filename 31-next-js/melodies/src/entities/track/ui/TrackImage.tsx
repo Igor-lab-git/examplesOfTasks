@@ -1,5 +1,4 @@
 "use client";
-import React from 'react';
 import PlayAndPauseButton from "@/features/player/ui/PlayAndPauseButton";
 import {AvatarTrack} from "@/shared/ui/AvatarTrack";
 import style from "./TrackImage.module.scss";

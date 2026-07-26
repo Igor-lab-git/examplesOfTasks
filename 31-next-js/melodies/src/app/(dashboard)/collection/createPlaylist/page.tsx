@@ -1,10 +1,10 @@
 "use client";
-import React from 'react';
-import {useCreatePlaylistMutation} from "@/store/redusers/melodiesStoreApi";
+import { useState } from 'react';
+import {useCreatePlaylistMutation} from "@/store/reducers/melodiesStoreApi";
 
 export const CreatePlaylistPage = () => {
-    const [namePlayList, setNamePlayList] = React.useState<string>("");
-    const [descriptionPlayList, setDescriptionPlayList] = React.useState<string>("");
+    const [namePlayList, setNamePlayList] = useState<string>("");
+    const [descriptionPlayList, setDescriptionPlayList] = useState<string>("");
 
     const[createPlaylist, {isLoading}] = useCreatePlaylistMutation();
 
@@ -15,7 +15,7 @@ export const CreatePlaylistPage = () => {
                 description: descriptionPlayList
             }).unwrap();
 
-            console.log('Плейлист создан, id:', response);
+            // console.log('Плейлист создан, id:', response);
 
             setNamePlayList("");
             setDescriptionPlayList("")

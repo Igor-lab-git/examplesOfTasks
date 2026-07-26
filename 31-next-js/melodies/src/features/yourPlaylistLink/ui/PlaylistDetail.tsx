@@ -4,7 +4,7 @@ import {
     useDeleteYourPlaylistByIdMutation, useGetTracksToPlayListByIdQuery,
     useGetYourPlaylistByIdQuery,
     useUploadPlaylistCoverMutation
-} from "@/store/redusers/melodiesStoreApi";
+} from "@/store/reducers/melodiesStoreApi";
 import Image from "next/image";
 import {useRouter} from "next/navigation";
 import {UploadTrack} from "@/features/upload-track";

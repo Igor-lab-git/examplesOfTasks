@@ -1,7 +1,7 @@
 import {useDispatch, useSelector} from "react-redux";
-import {useGetAllYourPlaylistsQuery} from "@/store/redusers/melodiesStoreApi";
+import {useGetAllYourPlaylistsQuery} from "@/store/reducers/melodiesStoreApi";
 import {RootState} from "@/store/store";
-import {playTrack, playTrackWithQueue, togglePlaying} from "@/store/redusers/playerSlice";
+import {playTrack, playTrackWithQueue, togglePlaying} from "@/store/reducers/playerSlice";
 import {ITrack} from "@/store/types/tracksPublic";
 
 const useSelectedTrackToPlayer = (track: ITrack, queue: ITrack[] | [], currentIndex: number) => {

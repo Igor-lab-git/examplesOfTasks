@@ -1,4 +1,3 @@
-import React from 'react';
 import CategorySongs from "@/widgets/category-songs/CategorySongs";
 
 interface ICategoryPage {
@@ -7,7 +6,7 @@ interface ICategoryPage {
 
 const CategoryPage = async ({params}: ICategoryPage) => {
     const category = (await params).category;
-    console.log(category);
+    console.log(category, "categorySlug");
 
     return (
         <div>

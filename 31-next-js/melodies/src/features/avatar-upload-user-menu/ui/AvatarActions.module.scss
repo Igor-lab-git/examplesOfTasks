@@ -1,0 +1,28 @@
+@use "../../../styles//helpers/" as *;
+
+.buttonContainer {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(4);
+    padding-block: rem(7);
+    border-radius: rem(8);
+    background-color: var(--color-background-main);
+    border: 1px solid var(--color-black);
+
+    button {
+        @include fluid-text(16, 14);
+
+        padding: rem(4) rem(8);
+        color: var(--color-gray-3);
+        
+        @include hover {
+            color: var(--color-white);
+            background-color: var(--color-gray-2);
+        }
+
+        &:last-child {
+            color: var(--color-red);
+        }
+    }
+
+}

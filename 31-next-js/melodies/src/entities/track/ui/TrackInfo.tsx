@@ -1,13 +1,14 @@
 "use client";
-import React from 'react';
 import style from "./TrackInfo.module.scss";
+import Link from 'next/link';
 
 interface ITrackInfo {
+    trackId:string;
     executor:string;
     nameTrack: string;
 };
 
-export const TrackInfo = ({ executor, nameTrack }: ITrackInfo) => {
+export const TrackInfo = ({ trackId, executor, nameTrack }: ITrackInfo) => {
     let displayName = ""
     if(nameTrack.length > 20) {
         displayName = nameTrack.slice(0, 20) + "..."
@@ -16,7 +17,9 @@ export const TrackInfo = ({ executor, nameTrack }: ITrackInfo) => {
     return (
         <div className={style.containerInfo}>
             <span className={style.infoExecutor}>{executor ?? "Unknown artist"}</span>
-            <span className={style.infoNameTrack}>{displayName ? displayName : "track name"}</span>
+            <Link href={`track/${trackId}`}>
+                <span className={style.infoNameTrack}>{displayName ? displayName : "track name"}</span>
+            </Link>
         </div>
     )
 }

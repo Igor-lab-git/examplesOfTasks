@@ -1,0 +1,1 @@
+export { default as ButtonOpenDetailsModal } from "./ui/ButtonOpenDetailsModal";

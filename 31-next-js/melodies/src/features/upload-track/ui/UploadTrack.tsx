@@ -1,6 +1,6 @@
 "use client";
 import React, {useId, useState} from 'react'
-import {useUploadTrackMutation} from "@/store/redusers/melodiesStoreApi";
+import {useUploadTrackMutation} from "@/store/reducers/melodiesStoreApi";
 
 const UploadTrack = () => {
     const [titleValue, setTitleValue] = useState('');

@@ -1,6 +1,6 @@
 "use client";
-import React, {useEffect, useState} from 'react'
-import {useGetTrendingSongsQuery} from "@/store/redusers/melodiesStoreApi";
+import {useEffect, useState} from 'react'
+import {useGetTrendingSongsQuery} from "@/store/reducers/melodiesStoreApi";
 import {ITrack} from "@/store/types/tracksPublic";
 import {Track} from "@/entities/track";
 
@@ -22,10 +22,10 @@ const CategorySongs = () => {
         index === self.findIndex(s => s.id === song.id)
     );
 
-    console.log(uniqueTracks, "uniqueTracks");
-    console.log(allTracks, "allTracks");
+    // console.log(uniqueTracks, "uniqueTracks");
+    // console.log(allTracks, "allTracks");
 
-    if(isLoading) return <h3>Loading...</h3>;
+    // if(isLoading) return <h3>Loading...</h3>;
 
     return (
         <div>

@@ -1,6 +1,7 @@
 @use "../../../styles/helpers" as *;
 
 .player {
+  width: 100%;
 
   .playerContainerInner {
     max-width: var(--container-width);

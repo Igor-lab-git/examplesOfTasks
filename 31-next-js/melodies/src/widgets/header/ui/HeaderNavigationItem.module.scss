@@ -9,5 +9,10 @@
 
   .navigationLink {
     text-decoration: none;
+
+    @include hover {
+      color: var(--color-pink);
+      text-decoration: underline;
+    }
   }
 }

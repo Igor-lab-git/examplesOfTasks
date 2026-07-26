@@ -1,24 +1,26 @@
 "use client";
-import React, {useId, useState} from 'react'
-import ButtonAuthForm from "@/shared/ui/ButtonAuth/ui/ButtonAuthForm";
-import InputLogin from "@/shared/ui/InputAuth/ui/InputLogin";
+import { useId, useState } from 'react'
 import iconLetter from "../../../shared/assets/icons/auth/icon-letter.svg";
 import iconPassword from "../../../shared/assets/icons/auth/icon-password.svg";
-import style from "./LoginForm.module.scss";
-import {AUTH_PAGES_CONFIG} from "@/shared/costants/navigation";
-import {useDispatch} from "react-redux";
-import {useRouter} from "next/navigation";
-import {setValueLocalStorage} from "@/shared/lib/storage/storage";
-import {useLoginMutation} from "@/store/redusers/melodiesStoreApi";
-import {setCredentialsActionSlice} from "@/store/redusers/authSlice";
+import { AUTH_PAGES_CONFIG } from "@/shared/constants/navigation";
+import { useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
+import { setValueLocalStorage } from "@/shared/lib/storage/storage";
+import { useLoginMutation } from "@/store/reducers/melodiesStoreApi";
+import { setCredentialsActionSlice } from "@/store/reducers/authSlice";
+import useInputState from '../lib/useInputState';
+import useValidateFieldInput from '../lib/useValidateFieldInput';
+import { IErrorLoginResponse } from '@/store/types/auth';
+import { API_STATUS_RESPONSE } from '@/shared/constants/apiErrors';
+import { BadCredentialsAuthMessage } from '@/features/bad-credentials-auth-message';
+import { ButtonAuthForm, InputAuth } from '@/shared';
+import style from "./AuthForm.module.scss";
 
 interface IAuthForm {
-    isSignUp?: boolean
+    isSignUp?: boolean;
 };
 
-const AuthForm = ({isSignUp}: IAuthForm) => {
-    const [login, setLogin] = useState<string>("");
-    const [password, setPassword] = useState<string>("");
+const AuthForm = ({ isSignUp }: IAuthForm) => {
     const dispatch = useDispatch();
     const router = useRouter();
 
@@ -26,16 +28,45 @@ const AuthForm = ({isSignUp}: IAuthForm) => {
     const passwordId = useId();
     const nameId = useId();
 
-    const [loginMutation, {data}] = useLoginMutation();
+    const [isBlurName, setIsBlurName] = useState<boolean>(false);
+    const [isBlurLogin, setIsBlurLogin] = useState<boolean>(false);
+    const [isBlurPassword, setIsBlurPassword] = useState<boolean>(false);
+
+    const [badCredentialsAuth, setBadCredentialsAuth] = useState<string>("");
+
+    const nameValue = useInputState();
+    const loginValue = useInputState();
+    const passwordValue = useInputState();
+    
+    const nameValidateError = useValidateFieldInput(nameValue.inputValue);
+    const loginValidateError = useValidateFieldInput(loginValue.inputValue);
+    const passwordValidateError = useValidateFieldInput(passwordValue.inputValue);
+
+    const [loginMutation, { isLoading }] = useLoginMutation();
 
     const buttonName = isSignUp ? AUTH_PAGES_CONFIG.signUp.buttonName : AUTH_PAGES_CONFIG.login.buttonName;
 
+    const getApiErrorMessage = (statusMessage: number): string => {
+        return API_STATUS_RESPONSE[statusMessage] || "Unknown error. Try again later.";
+    };
+
+     const resetFormOrBadeRequest = () => {
+        loginValue.resetInputCredentials();
+        passwordValue.resetInputCredentials();
+        setBadCredentialsAuth("");
+        setIsBlurName(false);
+        setIsBlurLogin(false);
+        setIsBlurPassword(false);
+    };
+
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if (loginValidateError || passwordValidateError) return;
         try {
             const response = await loginMutation({
-                login,
-                password,
+                login: loginValue.inputValue,
+                password: passwordValue.inputValue,
                 rememberMe: true
             }).unwrap();
 
@@ -44,27 +75,22 @@ const AuthForm = ({isSignUp}: IAuthForm) => {
             dispatch(setCredentialsActionSlice({
                 accessToken: response.accessToken,
                 refreshToken: response.refreshToken,
-                user: {loginName: login}
+                user: { loginName: loginValue.inputValue }
             }));
 
-            setLogin('');
-            setPassword('');
-                router.push("/");
+            resetFormOrBadeRequest()
+            router.push("/");
 
-        } catch (e) {
-            console.error(e);
+        } catch (e: any) {
+            const errorLoginResponse = e as IErrorLoginResponse;
+            console.error(errorLoginResponse.status);
+            console.error(errorLoginResponse.data.message);
+
+            if (errorLoginResponse && errorLoginResponse.data.message) {
+                setBadCredentialsAuth(getApiErrorMessage(errorLoginResponse.status));
+            };
         }
     };
-
-    const handleLoginInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setLogin(e.target.value);
-    };
-
-    const handlePasswordInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setPassword(e.target.value);
-    };
-
-    // console.log(login, password)
 
     return (
         <>
@@ -72,36 +98,62 @@ const AuthForm = ({isSignUp}: IAuthForm) => {
                 className={style.form}
                 onSubmit={handleLogin}>
 
+                {badCredentialsAuth && (
+                    <BadCredentialsAuthMessage
+                        onClick={resetFormOrBadeRequest}
+                        badRequestMessage={badCredentialsAuth} />
+                )}
+
                 {isSignUp && (
-                    <InputLogin
+                    <InputAuth
+                        value={nameValue.inputValue}
+                        onChange={(e) => nameValue.setInputCredentials(e.target.value)}
                         id={nameId}
-                        typeInput={"Name"}
+                        typeInput={"text"}
                         labelInput={"Name"}
                         autoComplete={"new-password"}
-                        iconLetter={iconPassword}
-                        placeholderInput={"Enter Your Name"}/>
+                        onBlur={() => setIsBlurName(true)}
+                        iconLetter={iconLetter}
+
+                        placeholderInput={"Enter Your Name"}
+                        validateTextError={nameValidateError}
+                        isFieldBlurred={isBlurName}
+                        badCredentialsAuth={badCredentialsAuth}
+                    />
                 )}
-                <InputLogin
-                    value={login}
-                    onChange={(e) => handleLoginInput(e)}
+
+                <InputAuth
+                    value={loginValue.inputValue}
+                    onChange={(e) => loginValue.setInputCredentials(e.target.value)}
+                    onBlur={() => setIsBlurLogin(true)}
                     id={loginId}
                     typeInput={"text"}
                     labelInput={"Login"}
                     autoComplete={"new-password"}
                     iconLetter={iconLetter}
-                    placeholderInput={"Enter Your Login"}/>
+                    placeholderInput={"Enter Your Login"}
+                    validateTextError={loginValidateError}
+                    isFieldBlurred={isBlurLogin}
+                    badCredentialsAuth={badCredentialsAuth} />
 
-                <InputLogin
-                    value={password}
-                    onChange={(e) => handlePasswordInput(e)}
+                <InputAuth
+                    value={passwordValue.inputValue}
+                    onChange={(e) => passwordValue.setInputCredentials(e.target.value)}
+                    onBlur={() => setIsBlurPassword(true)}
                     id={passwordId}
                     typeInput={"password"}
                     labelInput={"Password"}
                     autoComplete={"new-password"}
                     iconLetter={iconPassword}
-                    placeholderInput={"Enter Your PassWord"}/>
+                    placeholderInput={"Enter Your PassWord"}
+                    validateTextError={passwordValidateError}
+                    isFieldBlurred={isBlurPassword}
+                    badCredentialsAuth={badCredentialsAuth} />
 
-                <ButtonAuthForm buttonName={buttonName}/>
+                <ButtonAuthForm
+                    typeButton="submit"
+                    isLoading={isLoading}
+                    buttonName={buttonName} />
             </form>
         </>
     )
