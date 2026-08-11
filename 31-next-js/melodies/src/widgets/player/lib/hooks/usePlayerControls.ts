@@ -1,11 +1,10 @@
 import {
     nextTrackSwitch,
-    playTrack,
     prevTrackSwitch,
     setCurrentTimes,
     setToggleMute,
     setVolume,
-    togglePlaying
+    toggleIsPlaying,
 } from "@/store/reducers/playerSlice";
 import React, {RefObject} from "react";
 import {useDispatch, useSelector} from "react-redux";
@@ -13,18 +12,18 @@ import {RootState} from "@/store/store";
 
 interface IUsePlayerControlsProps {
     audioRef: RefObject<HTMLAudioElement | null>;
-};
+}
 
 const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
     const dispatch = useDispatch();
-    const {isPlaying, activeTrack, isMuted} = useSelector((state: RootState) => state.player);
+
+    const { activeTrack, isMuted } = useSelector((state: RootState) => state.player);
     // Главная функция для кнопки Play/Pause.
+
     const togglePlay = () => {
-        if(isPlaying) {
-            dispatch(togglePlaying());
-        } else if (activeTrack && !isPlaying) {
-            dispatch(playTrack(activeTrack));
-        };
+        if(activeTrack) {
+            dispatch(toggleIsPlaying());
+        }
     };
 
     // Вызывается при изменении ползунка прогресса (перемотка).
@@ -33,7 +32,7 @@ const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
         if (audioRef.current) {
             // Обновляем время в самом аудио-элементе.
             audioRef.current.currentTime = newTime;
-        };
+        }
         // Обновляем время в Redux
         dispatch(setCurrentTimes(Number(newTime)));
     };
@@ -52,6 +51,7 @@ const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
         // Применяем состояние `muted` к аудио-элементу.
         audioRef.current.muted = !isMuted;
     };
+
     const handlePrevTrackSwitch = () => {
         if(!audioRef.current) return;
         dispatch(prevTrackSwitch());
@@ -60,7 +60,7 @@ const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
     const handleNextTrackSwitch = () => {
         if(!audioRef.current) return;
         dispatch(nextTrackSwitch())
-    }
+    };
 
     return {
         togglePlay,

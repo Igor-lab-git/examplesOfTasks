@@ -35,7 +35,7 @@ export default function GlobalError({
 // 🏢 КАК ДЕЛАЮТ В РЕАЛЬНЫХ ПРОЕКТАХ
 // 1. Виджет с RTK Query
 // tsx
-// // widgets/track-detaileds/ui/TrackDetails.tsx
+// // widgets/trackEmpty-detaileds/ui/TrackDetails.tsx
 
 // const TrackDetails = ({ trackId }) => {
 //     const { data, isLoading, isError, error } = useGetDetailsTrackQuery({ trackId });

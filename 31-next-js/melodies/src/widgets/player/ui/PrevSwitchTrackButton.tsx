@@ -1,6 +1,5 @@
 "use client";
-import React from 'react'
-import style from "@/features/player/ui/PlayerControls.module.scss";
+import style from "./PlayerControls.module.scss";
 import Image from "next/image";
 import iconBackTrack from "../../../../public/icons/player/back-trsack-icon.svg";
 

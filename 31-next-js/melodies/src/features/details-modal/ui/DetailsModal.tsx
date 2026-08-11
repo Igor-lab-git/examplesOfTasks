@@ -58,7 +58,7 @@ const DetailsModal = () => {
             ) : (
                 <>
                     <h1>name Track: {entityData?.title || "name  Track"}</h1>
-                    {/* {entityType === "track" && (
+                    {/* {entityType === "trackEmpty" && (
                 <h1>name Track: {entityData. || "name  Track"}</h1>
                 )} */}
                     <h3>lyrics: {entityData?.lyrics || "lyrics  Track"}</h3>

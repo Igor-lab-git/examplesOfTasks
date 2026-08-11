@@ -11,12 +11,12 @@ export const useAvatarUpload = () => {
         if (file.size > 5 * 1024 * 1024) {
             toast.error(TOAST_MESSAGES.FILE_TOO_BIG, TOAST_POSITION.BOTTOM_RIGHT, 3000)
             return;
-        };
+        }
 
         if (!file.type.startsWith("image")) {
             toast.error(TOAST_MESSAGES.INVALID_FILE_TYPE, TOAST_POSITION.BOTTOM_RIGHT, 3000)
             return;
-        };
+        }
 
         setIsUploading(true);
 
@@ -47,4 +47,4 @@ export const useAvatarUpload = () => {
     };
 
     return { upLoadAvatarImage }
-}
+};

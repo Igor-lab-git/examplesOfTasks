@@ -6,7 +6,7 @@ import Skeleton from 'react-loading-skeleton';
 
 interface IAvatarTrack {
     image: string;
-};
+}
 
 const AvatarTrack = ({image}: IAvatarTrack) => {
     return (

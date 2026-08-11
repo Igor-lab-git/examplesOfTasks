@@ -1,14 +1,14 @@
 "use client";
-import PlayAndPauseButton from "@/features/player/ui/PlayAndPauseButton";
 import {AvatarTrack} from "@/shared/ui/AvatarTrack";
 import style from "./TrackImage.module.scss";
+import PlayAndPauseButton from "@/widgets/player/ui/PlayAndPauseButton";
 
 
 interface ITrackImage {
     image: string;
-    togglePlay: () => void;
-    isPlaying: boolean;
-};
+    togglePlay?: () => void;
+    isPlaying?: boolean;
+}
 
 const TrackImage = ({image , togglePlay, isPlaying}: ITrackImage) => {
 

@@ -46,7 +46,7 @@ export const melodiesStoreApi = createApi({
             query: ({trackId}) => `playlists/tracks/${trackId}`,
             // providesTags: (result) => [
             //     { type: 'Tracks' as const, id: 'LIST' },
-            //     ...(result?.data?.map((track) => ({ type: 'Tracks' as const, id: track.id })) ?? [])
+            //     ...(result?.data?.map((trackEmpty) => ({ type: 'Tracks' as const, id: trackEmpty.id })) ?? [])
             // ]
         }),
         getPlaylistsPublic: builder.query<TTracksPublicResponse, void>({

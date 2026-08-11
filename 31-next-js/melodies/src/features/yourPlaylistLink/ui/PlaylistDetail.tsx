@@ -129,7 +129,7 @@ const PlaylistDetail = ({playlistId}: IPlaylistDetail) => {
                 {dataTracksToPlayListById && dataTracksToPlayListById.data.map((track) => (
                     <li key={track.id}>
                         <h1>{track.attributes.addedAt}</h1>
-                        {/*<img src={track.attributes.attachments[0]?.url} alt="">*/}
+                        {/*<img src={trackEmpty.attributes.attachments[0]?.url} alt="">*/}
                             <Image src={track.attributes.images.main[0].url}   width={100}
                                    height={100}  alt={"img"}/>
                         <audio

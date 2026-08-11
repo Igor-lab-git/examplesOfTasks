@@ -23,7 +23,6 @@ export interface IAuthConfig {
     questionLink: string;
 };
 
-
 export interface  INavLink extends IHeaderLinks {
     icon?: string;
 };

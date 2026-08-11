@@ -5,7 +5,7 @@ import style from "./AuthControlsLink.module.scss"
 
 interface IAuthControlsLink {
     link: INavLink;
-};
+}
 
 const AuthControlsLink = ({link}: IAuthControlsLink) => {
     return (

@@ -1,14 +1,14 @@
 "use client";
 import React from 'react';
-import style from "@/features/player/ui/PlayerControls.module.scss";
+import style from "./PlayerControls.module.scss";
 import Image from "next/image";
 import iconStopTrack from "../../../../public/icons/player/stop-icon.svg";
 import iconPlayTrack from "../../../../public/icons/player/play-icon.svg";
 
 interface IPlayAndPauseButton {
-    togglePlay: () => void;
-    isPlaying: boolean;
-    className:string
+    togglePlay?: () => void;
+    isPlaying?: boolean;
+    className?:string
 }
 
 const PlayAndPauseButton = ({togglePlay, isPlaying, className}: IPlayAndPauseButton) => {

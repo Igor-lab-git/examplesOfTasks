@@ -1,25 +1,28 @@
-"use client"
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import {INavLink} from "@/shared/constants/navigation";
 import {usePathname} from "next/navigation";
-import style from "./Sidebar.module.scss";
 import { useAppSelector } from "@/store/hooks/hooks";
+import style from "./Sidebar.module.scss";
+import SidebarTooltip from "@/widgets/sidebar/ui/SidebarTooltip";
+import {useHoverLinkToolTip} from "@/widgets/sidebar/lib/hooks/useHoverLinkToolTip";
 
 interface ISidebarNavigationItem {
     link: INavLink;
-};
+}
 
 const SidebarNavigationItem = ({link}: ISidebarNavigationItem) => {
     const pathName = usePathname();
+    const {isHovered, bind} = useHoverLinkToolTip();
     const isOpen = useAppSelector(state => state.sidebar.isOpen);
 
     // console.log(pathName, "activePage");
     return (
         <>
             <li
-                className={`${style.navigationItem} ${link.href === pathName ? style.activePage : ""}`}
-                key={link.href}>
+                {...bind}
+                className={`${style.navigationItem} ${link.href === pathName ? style.activePage : ""}`}>
                 <Link className={`${style.navigationLink}`} href={link.href}>
                     {link?.icon && (
                     <Image
@@ -30,6 +33,10 @@ const SidebarNavigationItem = ({link}: ISidebarNavigationItem) => {
                     {isOpen ? <span className={style.navigationLabel}>{link.label}</span> : null}
                     
                 </Link>
+                <SidebarTooltip
+                    isOpen={isOpen}
+                    isHovered={isHovered}
+                    label={link.label} />
             </li>
         </>
     )

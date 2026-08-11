@@ -14,7 +14,7 @@ import style from "./TrackContextMenu.module.scss";
 interface ITrackContextMenu {
     trackId: string;
     currentUserReaction: boolean;
-};
+}
 
 const TrackContextMenu = ({ trackId, currentUserReaction }: ITrackContextMenu) => {
     const [isOpenMenu, setIsOpenMenu] = useState(false);

@@ -6,7 +6,7 @@ const useAudioEvents = (audioRef: React.RefObject<HTMLAudioElement | null>, trac
    const dispatch = useDispatch();
     // Запускается при монтировании компонента или изменении `trackUrl` или `dispatch`.
     useEffect(() => {
-        if(!audioRef.current) return
+        if(!audioRef.current) return;
         const audio = audioRef.current;
         if (!audio) return;
 

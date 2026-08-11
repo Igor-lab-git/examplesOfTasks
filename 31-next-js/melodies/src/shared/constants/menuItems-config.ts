@@ -52,7 +52,7 @@ export const TRACK_MENU_ITEMS = {
     },
     infoTrack: {
         icon: iconInfo,
-        label: "About the track",
+        label: "About the trackEmpty",
         isContextMenu: true
     },
     goToPerformer: {

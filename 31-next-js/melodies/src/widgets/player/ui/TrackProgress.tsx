@@ -6,9 +6,9 @@ interface ITrackProgress {
     left?: number;
     right?: number;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-};
+}
 
-const TrackProgress = ({left, right, onChange}: ITrackProgress) => {
+const TrackProgress = ({ left, right, onChange }: ITrackProgress) => {
     return (
         <div className={style.containerProgress}>
             <input

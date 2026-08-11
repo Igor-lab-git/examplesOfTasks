@@ -17,12 +17,12 @@ export const AvatarUpload = () => {
     const resetInputRef = () => {
         if (inputFileRef.current) {
             inputFileRef.current.value = "";
-        };
+        }
         setAvatarFileInput(null);
     };
 
     const handleUpload = async () => {
-        if (!avatarFileInput) return
+        if (!avatarFileInput) return;
         const isSuccess = await upLoadAvatarImage(avatarFileInput);
         if (isSuccess) {
             resetInputRef();
@@ -32,13 +32,13 @@ export const AvatarUpload = () => {
     useEffect(() => {
         if (avatarFileInput) {
             handleUpload();
-        };
+        }
     }, [avatarFileInput]);
 
     const openInputFile = () => {
         if (inputFileRef.current) {
             inputFileRef.current?.click();
-        };
+        }
     };
 
     const handleDeleteAvatar = () => {

@@ -1,7 +1,7 @@
 "use client";
 import { Sidebar } from "@/widgets/sidebar";
 import style from "./main.module.scss";
-import { Player } from "@/features/player";
+import { Player } from "@/widgets";
 // import { useEffect, useState } from "react";
 
 export default function MainLayout({ children }: Readonly<{ children: React.ReactNode; }>) {
@@ -35,9 +35,11 @@ export default function MainLayout({ children }: Readonly<{ children: React.Reac
     return (
         <main className={style.mainPage}>
             <Sidebar />
-            <div className={style.containerChildren}>
-                {children}
-                <Player />
+            <div className={style.wrapperChildren}>
+                <div className={style.containerChildren}>
+                    {children}
+                </div>
+                <Player/>
             </div>
         </main>
     );

@@ -7,7 +7,7 @@ interface ITrackCard {
     track: ITrack;
     togglePlay: () => void;
     isPlaying: boolean;
-};
+}
 
 const TrackCard = ({track, togglePlay, isPlaying}: ITrackCard) => {
     return (

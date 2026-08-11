@@ -4,7 +4,7 @@ import { RefObject } from "react";
 interface IFileInput {
     onSelectFile: (file: File) => void;
     inputRef: RefObject<HTMLInputElement | null>;
-};
+}
 
 const FileInput = ({ onSelectFile, inputRef }: IFileInput) => {
     const handleUploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {

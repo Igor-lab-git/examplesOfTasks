@@ -1,4 +1,4 @@
-// app/track/[trackId]/error.tsx
+// app/trackEmpty/[trackId]/error.tsx
 
 "use client"; // 👈 ОБЯЗАТЕЛЬНО!
 
@@ -32,7 +32,7 @@ const TrackError = ({ error, reset }: IErrorProps) => {
                         Попробовать снова
                     </button>
                     <Link
-                        href="/"
+                        href="/31-next-js/melodies/public"
                         className="rounded border border-red-600 px-4 py-2 text-red-600 transition hover:bg-red-50"
                     >
                         На главную

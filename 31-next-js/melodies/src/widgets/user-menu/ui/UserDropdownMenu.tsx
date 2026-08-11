@@ -1,10 +1,10 @@
 "use client";
-import { AvatarUpload } from "@/features/avatar-upload-user-menu";
+import {AvatarUpload} from "@/features/avatar-upload-user-menu";
 import MENU_PROFILE_ELEMENTS from "../lib/menuConfig";
-import { LogoutButton } from "@/features/logout-button";
+import {LogoutButton} from "@/features/logout-button";
 import UserMenuItem from "./UserMenuItem";
 import UserMenuLink from "./UserMenuLink";
-import { UserDisplayName } from "@/shared";
+import {UserDisplayName} from "@/shared";
 import style from "./UserDropdownMenu.module.scss";
 import "../../../styles/globals.scss";
 
@@ -13,14 +13,14 @@ const UserDropdownMenu = () => {
     return (
         <div className={style.dropdownMenu}>
             <div className={style.dropdownMenuHeader}>
-                <AvatarUpload />
+                <AvatarUpload/>
                 <UserDisplayName
                     fallback={"User"}
-                    className={style.userDisplayName} />
+                    className={style.userDisplayName}/>
             </div>
             <nav>
                 <ul className={`list-reset ${style.dropdownListNavigation}`}>
-                    {MENU_PROFILE_ELEMENTS && MENU_PROFILE_ELEMENTS.map(({ key, href, label, icon, danger }) => {
+                    {MENU_PROFILE_ELEMENTS && MENU_PROFILE_ELEMENTS.map(({key, href, label, icon, danger}) => {
                         if (danger) {
                             return (
                                 <UserMenuItem
@@ -30,7 +30,8 @@ const UserDropdownMenu = () => {
                                     <LogoutButton
                                         icon={icon}
                                         label={label}
-                                        classNameButton={style.buttonOrLinkItem} />
+                                        isSidebar={false}
+                                        classNameButton={style.buttonOrLinkItem}/>
                                 </UserMenuItem>
                             )
                         } else {
@@ -42,7 +43,7 @@ const UserDropdownMenu = () => {
                                         label={label}
                                         icon={icon}
                                         href={href}
-                                        classNameButton={style.buttonOrLinkItem} />
+                                        classNameButton={style.buttonOrLinkItem}/>
                                 </UserMenuItem>
                             )
                         }

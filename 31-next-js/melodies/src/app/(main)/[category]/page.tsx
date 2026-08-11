@@ -6,7 +6,7 @@ interface ICategoryPage {
 
 const CategoryPage = async ({params}: ICategoryPage) => {
     const category = (await params).category;
-    console.log(category, "categorySlug");
+    // console.log(category, "categorySlug");
 
     return (
         <div>

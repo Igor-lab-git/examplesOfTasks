@@ -1,33 +1,31 @@
-import React from 'react'
 import TrackCard from "@/entities/track/ui/TrackCard";
 import { ITrack } from "@/store/types/tracksPublic";
 import TrackReleaseDate from "@/entities/track/ui/TrackReleaseDate";
 import TrackTime from "@/entities/track/ui/TrackTime";
 // import PlayAndPauseButton from "@/features/player/ui/PlayAndPauseButton";
-import useSelectedTrackToPlayer from "@/features/player/lib/hooks/useSelectedTrackToPlayer";
 import style from "./Track.module.scss";
+import useSelectTrackFromTheList from "@/entities/track/lib/useSelectTrackFromTheList";
 
 
 interface ITrackComponent {
     track: ITrack;
     queue: ITrack[] | [];
     trackNumber: number;
-    currentIndex: number;
     likeButton?: React.ReactNode;
     trackContextMenu?: React.ReactNode;
-};
+}
 
-const Track = ({ track, queue, trackNumber, currentIndex, likeButton, trackContextMenu }: ITrackComponent) => {
+const Track = ({ track, queue, trackNumber, likeButton, trackContextMenu }: ITrackComponent) => {
 
-    const { handlePlayAndPauseTrack, isCurrentTrack } = useSelectedTrackToPlayer(track, queue, currentIndex);
+    const { handlePlayAndPauseTrack, isCurrentTrack } = useSelectTrackFromTheList(track, queue);
 
-    // console.log(track, "Track");
+    // console.log(trackEmpty, "Track");
 
 
     // console.log(data, "useGetTrendingSongsQuery");
 
     // console.log(dataYourPlaylistsQ, "useGetTrendingSongsQuery");
-    // console.log(track.attributes.currentUserReaction, "track.attributes.currentUserReaction")
+    // console.log(trackEmpty.attributes.currentUserReaction, "trackEmpty.attributes.currentUserReaction")
     return (
         <li className={style.trackItem}>
             <span

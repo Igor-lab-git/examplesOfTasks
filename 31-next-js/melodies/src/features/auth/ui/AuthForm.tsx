@@ -18,7 +18,7 @@ import style from "./AuthForm.module.scss";
 
 interface IAuthForm {
     isSignUp?: boolean;
-};
+}
 
 const AuthForm = ({ isSignUp }: IAuthForm) => {
     const dispatch = useDispatch();
@@ -103,7 +103,6 @@ const AuthForm = ({ isSignUp }: IAuthForm) => {
                         onClick={resetFormOrBadeRequest}
                         badRequestMessage={badCredentialsAuth} />
                 )}
-
                 {isSignUp && (
                     <InputAuth
                         value={nameValue.inputValue}
@@ -114,7 +113,6 @@ const AuthForm = ({ isSignUp }: IAuthForm) => {
                         autoComplete={"new-password"}
                         onBlur={() => setIsBlurName(true)}
                         iconLetter={iconLetter}
-
                         placeholderInput={"Enter Your Name"}
                         validateTextError={nameValidateError}
                         isFieldBlurred={isBlurName}

@@ -9,11 +9,20 @@ interface ILogoutButton {
     classNameLabel?: string;
     icon?: string;
     label: string;
-};
+    isSidebar?: boolean
+}
 
-const LogoutButton = ({ classNameButton, classNameLabel, icon, label }: ILogoutButton) => {
+const LogoutButton = ({ classNameButton, classNameLabel, icon, label, isSidebar }: ILogoutButton) => {
     const { handleLogout } = useLogout();
     const isOpen = useSelector((state: RootState) => state.sidebar.isOpen);
+
+    const showLabel = () => {
+        if (isSidebar) {
+            return  isOpen ? <span className={classNameLabel}>{label}</span> : null;
+        } else {
+            return <span className={classNameLabel}>{label}</span>;
+        }
+    }
 
     return (
         <>
@@ -23,8 +32,7 @@ const LogoutButton = ({ classNameButton, classNameLabel, icon, label }: ILogoutB
                 {icon && (
                     <>
                         <Image src={icon} alt={label || "icon"} />
-                        {isOpen ? <span className={classNameLabel}>{label}</span> : null}
-                        
+                        {showLabel()}
                     </>
                 )}
             </button>

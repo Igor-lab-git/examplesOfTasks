@@ -3,14 +3,14 @@ import { getValueLocalStorage, removeValueLocalStorage, setValueLocalStorage } f
 
 interface IUser {
     loginName: string
-};
+}
 
 interface IInitialState {
     accessToken?: string | null;
     refreshToken?: string | null;
     isAuthenticated: boolean;
     user: IUser | null;
-};
+}
 
 const initialState: IInitialState = {
     accessToken: getValueLocalStorage("accessToken"), //Чтобы при перезагрузке страницы пользователь не разлогинивался

@@ -10,7 +10,7 @@ const NotFound = () => {
             <h1>Not Found this Page</h1>
             <h2>Could not find PAGE</h2>
             <h3>404</h3>
-            <Link href="/">Return Home</Link>
+            <Link href="/31-next-js/melodies/public">Return Home</Link>
         </div>
     )
 };

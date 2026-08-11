@@ -34,7 +34,7 @@ const ButtonOpenDetailsModal = ({
     <button
       className={`${stylePopupButton}`}
       type={"button"}
-      title={"open track details"}
+      title={"open trackEmpty details"}
       aria-label="open track details"
       onClick={handleOpenMenu}>
       <Image src={icon} width={25} height={25} alt="icon-button" />

@@ -1,1 +1,2 @@
-export {Hero} from "./hero"
+export {Hero} from "./hero";
+export {Player} from "./player";

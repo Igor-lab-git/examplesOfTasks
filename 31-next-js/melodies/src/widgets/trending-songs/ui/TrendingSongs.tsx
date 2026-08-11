@@ -1,5 +1,5 @@
 "use client";
-import { ErrorFallback, TOAST_POSITION, WidgetsTitle } from "@/shared";
+import { ErrorFallback, WidgetsTitle } from "@/shared";
 import { useGetTrendingSongsQuery } from "@/store/reducers/melodiesStoreApi";
 import { Track } from "@/entities/track";
 import { CategoryWithLink } from "@/features/category-with-link";
@@ -11,7 +11,6 @@ import "../../../styles/globals.scss";
 import style from "./TrendingSongs.module.scss";
 import {SkeletonWrapper} from "./SkeletonWrapper"
 import { useState } from "react";
-import { toast } from "@/shared/ui/HotToast/lib/toast";
 
 const TrendingSongs = () => {
     const [countTrack, setCountTrack] = useState<number>(10)
@@ -36,25 +35,25 @@ const TrendingSongs = () => {
             <WidgetsTitle
                 firstTitle={WIDGET_CONFIG.TRENDING_SONGS.titleWidget.firstTitle}
                 lastTitle={WIDGET_CONFIG.TRENDING_SONGS.titleWidget.lastTitle} />
+
             <ul className={`list-reset ${style.listTrendingSongs}`}>
-                {data && data?.data.map((song, index) => {
-                    const currentUserReaction = song.attributes.currentUserReaction === 1;
+                {data && data?.data.map((track, index) => {
+                    const currentUserReaction = track.attributes.currentUserReaction === 1;
                     return (
                         <Track
-                            key={song.id}
-                            track={song}
+                            key={track.id}
+                            track={track}
                             queue={tracksQueue}
                             trackNumber={index + 1}
-                            currentIndex={index}
                             likeButton={<ReactionButtonLikeOrDislike
-                                trackId={song.id}
+                                trackId={track.id}
                                 currentUserReaction={currentUserReaction}
                                 typeReactionButton={TRACK_MENU_ITEMS.likeTrackPlayer.typeReactionButton}
                                 isContextMenu={TRACK_MENU_ITEMS.likeTrackPlayer.isContextMenu}
                                 iconLikeOff={TRACK_MENU_ITEMS.likeTrackPlayer.iconLikeOff}
                                 iconLikeOn={TRACK_MENU_ITEMS.likeTrackPlayer.iconLikeOn} />}
                             trackContextMenu={<TrackContextMenu
-                                trackId={song.id}
+                                trackId={track.id}
                                 currentUserReaction={currentUserReaction} />}
                         />
                     )

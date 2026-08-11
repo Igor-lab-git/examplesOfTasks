@@ -14,7 +14,7 @@ const ErrorFallback = ({ error, resetErrorBoundary, title = "Something went wron
 
   // ✅ ЛОГИРУЕМ ОШИБКУ
   useEffect(() => {
-    console.error('Ошибка:', error);
+    // console.error('Ошибка:', error);
     // Отправляем в Sentry
     // Sentry.captureException(error);
   }, [error]);

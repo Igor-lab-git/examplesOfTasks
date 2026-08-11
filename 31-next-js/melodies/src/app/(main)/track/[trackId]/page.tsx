@@ -8,7 +8,7 @@ interface PlaylistPageProps {
     params: {
         trackId: string;
     };
-};
+}
 
 export const generateMetadata = async ({ params }: PlaylistPageProps): Promise<Metadata> => {
     const { trackId } = await params;
@@ -24,21 +24,34 @@ export const generateMetadata = async ({ params }: PlaylistPageProps): Promise<M
 const TrackDetailsPage = async ({ params }: PlaylistPageProps) => {
     const { trackId } = await params;
 
+    // const MyFallback = ({
+    //                         error,
+    //                         resetErrorBoundary
+    //                     }: {
+    //     error: unknown;  // ← unknown вместо any
+    //     resetErrorBoundary: () => void;
+    // }) => {
+    //     // Обрабатываем неизвестную ошибку
+    //     const errorMessage = error instanceof Error ? error.message : String(error);
+    //
+    //     return (
+    //         <ErrorFallback
+    //             resetErrorBoundary={resetErrorBoundary}
+    //             title="Something went wrong."
+    //             buttonLink="/"
+    //             buttonText="Back to the main page"
+    //         />
+    //     );
+    // };
+
     return (
         <div>
             <h2>{trackId}</h2>
             page
-            <ErrorBoundary
-                FallbackComponent={({ error, resetErrorBoundary }) => (
-                    <ErrorFallback
-                        resetErrorBoundary={resetErrorBoundary}
-                        title="Something went wrong."
-                        buttonLink="/"
-                        buttonText="Back to the main page"
-                    />
-                )}>
-                <TrackDetails trackId={trackId} />
-            </ErrorBoundary>
+            {/*<ErrorBoundary*/}
+            {/*    FallbackComponent={MyFallback}>*/}
+            {/*</ErrorBoundary>*/}
+            <TrackDetails trackId={trackId} />
         </div>
     )
 };
@@ -61,8 +74,8 @@ export default TrackDetailsPage;
 
 //     return (
 //         <ul>
-//             {data?.data.map(track => (
-//                 <li key={track.id}>{track.attributes.title}</li>
+//             {data?.data.map(trackEmpty => (
+//                 <li key={trackEmpty.id}>{trackEmpty.attributes.title}</li>
 //             ))}
 //         </ul>
 //     );

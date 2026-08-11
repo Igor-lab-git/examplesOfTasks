@@ -9,7 +9,7 @@ interface IPopupUserProfile {
     menuClassName?: string;
     triggerProps: TPopupTrigger;
     position: string;
-};
+}
 
 const PopupUserProfile = ({ children, menuClassName, triggerProps, position }: IPopupUserProfile) => {
     const [isOpen, setIsOpen] = useState(false);

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import {NAVIGATION_LINKS_SIDEBAR} from "@/shared/constants/navigation";
 import SidebarNavigationItem from "@/widgets/sidebar/ui/SidebarNavigationItem";
 import SidebarLogoutButton from "@/widgets/sidebar/ui/SidebarLogoutButton";

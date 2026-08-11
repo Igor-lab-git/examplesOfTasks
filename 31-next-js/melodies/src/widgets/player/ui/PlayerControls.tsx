@@ -1,9 +1,9 @@
 "use client";
-import React, {RefObject} from 'react';
+import {RefObject} from 'react';
 import style from "./PlayerControls.module.scss";
-import PlayAndPauseButton from "@/features/player/ui/PlayAndPauseButton";
-import PrevSwitchTrackButton from "@/features/player/ui/PrevSwitchTrackButton";
-import NextSwitchTrackButton from "@/features/player/ui/NextSwitchTrackButton";
+import PrevSwitchTrackButton from './PrevSwitchTrackButton';
+import PlayAndPauseButton from './PlayAndPauseButton';
+import NextSwitchTrackButton from './NextSwitchTrackButton';
 
 interface IPlayerControls {
     audioRef: RefObject<HTMLAudioElement | null>;
@@ -19,7 +19,6 @@ const PlayerControls = ({audioRef, togglePlay, isPlaying, trackUrl, handlePrevTr
     return (
         <div className={style.containerPlayerControls}>
             <audio
-                // muted
                 ref={audioRef}
                 src={trackUrl}>
             </audio>

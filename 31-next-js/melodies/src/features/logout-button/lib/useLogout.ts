@@ -15,7 +15,7 @@ export const useLogout = () => {
             } catch (e) {
                 console.error(e);
             }
-        };
+        }
 
         dispatch(logoutActionSlice());
         localStorage.removeItem("refreshToken");

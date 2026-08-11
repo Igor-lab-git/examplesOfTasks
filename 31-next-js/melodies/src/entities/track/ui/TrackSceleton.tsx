@@ -1,4 +1,4 @@
-// entities/track/ui/TrackSkeleton.tsx
+// entities/trackEmpty/ui/TrackSkeleton.tsx
 "use client";
 import Skeleton, { SkeletonTheme }  from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
