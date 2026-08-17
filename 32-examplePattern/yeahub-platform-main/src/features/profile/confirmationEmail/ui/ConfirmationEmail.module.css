@@ -1,0 +1,67 @@
+.spam-message {
+  color: var(--text-color-spam-message);
+}
+
+.card-email { 
+  margin: 30px 0 8px; 
+  color: var(--text-color-black-email);
+  line-height: 150%;
+  font-weight: var(--font-weight-400);
+  font-size: var(--font-size-p-s)
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.button {
+  width: 328px;
+}
+
+.flex {
+  gap: 10px;
+}
+
+.input {
+  width: 328px;
+  height: 48px;
+  border: 1px solid var(--border-input);
+  background-color: transparent;
+  
+
+  input {
+    background-color: transparent;
+    color: var(--text-color-bright);
+    line-height: 127%;
+    font-weight: var(--font-weight-400);
+    font-size: var(--font-size-p-m);
+  }
+}
+
+.svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--background-primary);
+}
+
+.card-text-email {
+  color: var(--background-primary);
+  font-weight: var(--font-weight-600);
+  font-size: var(--font-size-p-m);
+  white-space: nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

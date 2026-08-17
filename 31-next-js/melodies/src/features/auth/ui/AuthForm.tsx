@@ -3,9 +3,7 @@ import { useId, useState } from 'react'
 import iconLetter from "../../../shared/assets/icons/auth/icon-letter.svg";
 import iconPassword from "../../../shared/assets/icons/auth/icon-password.svg";
 import { AUTH_PAGES_CONFIG } from "@/shared/constants/navigation";
-import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
-import { setValueLocalStorage } from "@/shared/lib/storage/storage";
 import { useLoginMutation } from "@/store/reducers/melodiesStoreApi";
 import { setCredentialsActionSlice } from "@/store/reducers/authSlice";
 import useInputState from '../lib/useInputState';
@@ -15,13 +13,14 @@ import { API_STATUS_RESPONSE } from '@/shared/constants/apiErrors';
 import { BadCredentialsAuthMessage } from '@/features/bad-credentials-auth-message';
 import { ButtonAuthForm, InputAuth } from '@/shared';
 import style from "./AuthForm.module.scss";
+import {useAppDispatch} from "@/store/hooks/hooks";
 
 interface IAuthForm {
     isSignUp?: boolean;
 }
 
 const AuthForm = ({ isSignUp }: IAuthForm) => {
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     const router = useRouter();
 
     const loginId = useId();
@@ -70,8 +69,6 @@ const AuthForm = ({ isSignUp }: IAuthForm) => {
                 rememberMe: true
             }).unwrap();
 
-            setValueLocalStorage('accessToken', response.accessToken);
-            setValueLocalStorage('refreshToken', response.refreshToken);
             dispatch(setCredentialsActionSlice({
                 accessToken: response.accessToken,
                 refreshToken: response.refreshToken,
@@ -88,7 +85,7 @@ const AuthForm = ({ isSignUp }: IAuthForm) => {
 
             if (errorLoginResponse && errorLoginResponse.data.message) {
                 setBadCredentialsAuth(getApiErrorMessage(errorLoginResponse.status));
-            };
+            }
         }
     };
 

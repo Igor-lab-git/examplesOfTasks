@@ -4,7 +4,7 @@ import style from "./BadCredentialsAuthMessage.module.scss";
 interface IBadCredentialsAuthMessage {
   onClick: () => void;
   badRequestMessage: string;
-};
+}
 
 const BadCredentialsAuthMessage = ({ onClick, badRequestMessage }: IBadCredentialsAuthMessage) => {
   return (

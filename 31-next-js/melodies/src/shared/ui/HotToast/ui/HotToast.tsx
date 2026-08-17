@@ -44,9 +44,9 @@ const HotToast = () => {
                 if (idTimer) {
                     clearTimeout(timer);
                     clearTimeout(idTimer);
-                };
+                }
             }
-        };
+        }
     }, [duration, isVisible, removeShowClass]);
 
     const handleForcedToast = () => {

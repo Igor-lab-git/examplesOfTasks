@@ -1,20 +1,19 @@
 @use "./functions" as *;
 
-$desktop-large: 1400.98;
-$laptop: 1200.98;
-$tablet: 1024.98;
-$tablet-S: 868.98;
+$desktop: 1400.98;
+$laptop: 1024.98;
+$tablet: 769.98;
 $mobile: 640;
 $mobile-s: 390.98;
 
 @mixin desktop-large {
-  @media (width <= rem($desktop-large)) {
+  @media (width <= rem($desktop)) {
     @content;
   }
 }
 
 @mixin desktop-large-above {
-  @media (width > rem($desktop-large)) {
+  @media (width > rem($desktop)) {
     @content;
   }
 }
@@ -39,18 +38,6 @@ $mobile-s: 390.98;
 
 @mixin tablet-above {
   @media (width > rem($tablet)) {
-    @content;
-  }
-}
-
-@mixin tablet-S {
-  @media (width <= rem($tablet-S)) {
-    @content;
-  }
-}
-
-@mixin tablet-S-above {
-  @media (width > rem($tablet-S)) {
     @content;
   }
 }

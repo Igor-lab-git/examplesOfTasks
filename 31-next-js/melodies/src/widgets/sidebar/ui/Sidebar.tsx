@@ -1,33 +1,36 @@
-"use client"
+"use client";
 import LogoSidebar from "@/shared/ui/LogoSidebar/LogoSidebar";
 import SidebarNavigation from "@/widgets/sidebar/ui/SidebarNavigation";
+import {ToggleButton} from "@/shared";
+import useIsMounted from "@/shared/lib/hooks/useIsMounted";
+import SkeletonSidebar from "@/widgets/sidebar/ui/SkeletonSidebar";
+import useSidebarProvider from "@/widgets/sidebar/models/hooks/useSidebarProvider";
 import style from "./Sidebar.module.scss";
-import { toggleSidebar } from "@/store/reducers/sidebarSlice";
-import { useAppDispatch, useAppSelector } from "@/store/hooks/hooks";
-import { ToggleButton } from "@/shared";
 
 const Sidebar = () => {
-    const dispatch = useAppDispatch();
-    const isOpen = useAppSelector(state => state.sidebar.isOpen);
+    const isMount = useIsMounted()
+    const {isVisible, isLaptop} = useSidebarProvider();
 
-    const handleToggleSideBar = () => {
-        dispatch(toggleSidebar())
-    };
+    if (!isMount) {
+        return <SkeletonSidebar className={style.aside}/>
+    }
 
-    return (
-        <aside className={`${style.aside} ${!isOpen ? style.collapsed : ""}`}>
-                <ToggleButton
-                    ariaLabel={isOpen ? "the sidebar is closed" : "the sidebar is open"}
-                    type={"button"}
-                    onClick={handleToggleSideBar}
-                    className={style.buttonToggleSidebar}>
-                    <span className={`${style.arrowIcon} ${!isOpen ? style.open : ""}`}>
+    const renderLogo = () => {
+        return isLaptop ? null : <LogoSidebar/>;
+    }
+
+    return (<aside className={`${style.aside} ${!isVisible ? style.collapsed : ""}`}>
+        <ToggleButton
+            ariaLabel={isVisible ? "the sidebar is closed" : "the sidebar is open"}
+            type={"button"}
+            className={`${style.buttonToggleSidebar}`}>
+                    <span className={`${style.arrowIcon}`}>
                     </span>
-                </ToggleButton>
-                <LogoSidebar />
-                <SidebarNavigation />
-        </aside>
-    )
+        </ToggleButton>
+        {renderLogo()}
+        <SidebarNavigation/>
+    </aside>)
 };
 
 export default Sidebar;
+// RSB ARGB  механическая мембранная

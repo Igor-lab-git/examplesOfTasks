@@ -4,19 +4,19 @@ export interface ILoginCredentials {
     login: string;
     password: string;
     rememberMe: boolean
-};
+}
 
 export interface ILoginResponse  {
     accessToken: string;
     refreshToken: string;
-};
+}
 
 export interface IErrorLoginResponse  {
-    data: IdataError;
+    data: IDataError;
     status: TStatusLoginResponse;
-};
+}
 
-export interface IdataError {
+export interface IDataError {
     error: string;
     message: string;
     statusCode: TStatusLoginResponse;

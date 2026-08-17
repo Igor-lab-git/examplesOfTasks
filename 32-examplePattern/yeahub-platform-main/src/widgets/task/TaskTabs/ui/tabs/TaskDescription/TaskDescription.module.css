@@ -1,0 +1,19 @@
+.constraints {
+  margin-top: 24px;
+}
+
+.constraints-title {
+  margin-bottom: 12px;
+}
+
+.constraints-list {
+  padding-left: 18px;
+}
+
+.constraint-item {
+  margin-bottom: 8px;
+}
+
+.texthtml-skeleton > * {
+  min-height: 500px;
+}

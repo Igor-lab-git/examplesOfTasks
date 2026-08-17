@@ -13,4 +13,6 @@ export { AvatarButton } from "./ui/AvatarButton";
 export { PopupUserProfile } from "./ui/PopupUserProfile";
 export { LinkButton } from "./ui/LinkButton";
 export { ToggleButton } from "./ui/ToggleButton";
+export { SkeletonWrapper } from "./ui/SkeletonWrapper";
+export { Tooltip } from "./ui/Tooltip";
 export * from "./constants/toastConstants";

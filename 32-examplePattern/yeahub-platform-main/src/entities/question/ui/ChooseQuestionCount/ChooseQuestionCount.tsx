@@ -1,0 +1,54 @@
+import { useTranslation } from 'react-i18next';
+
+import { i18Namespace, InterviewQuizCreate, Questions } from '@/shared/config';
+import { Counter } from '@/shared/ui/Counter';
+import { Text } from '@/shared/ui/Text';
+import { Tooltip } from '@/shared/ui/Tooltip';
+
+import styles from './ChooseQuestionCount.module.css';
+
+interface ChooseQuestionCountProps {
+	onChangeCount: (limit: number) => void;
+	count: number;
+	maxCount?: number;
+	disabled?: boolean;
+	hasPremium?: boolean;
+}
+
+export const ChooseQuestionCount = ({
+	onChangeCount,
+	count,
+	maxCount,
+	disabled,
+	hasPremium,
+}: ChooseQuestionCountProps) => {
+	const { t } = useTranslation([i18Namespace.questions, i18Namespace.interviewQuizCreate]);
+
+	const onChange = (counter: number) => {
+		onChangeCount(counter);
+	};
+
+	const isTooltipVisible = disabled && maxCount !== undefined && count >= maxCount;
+	const tooltipTitle = !hasPremium
+		? t(InterviewQuizCreate.MODE_SELECT_TOOLTIP_PREMIUMONLY, {
+				ns: i18Namespace.interviewQuizCreate,
+			})
+		: t(Questions.COMPLEXITY_TOOLTIP_UNAUTHORIZED);
+	return (
+		<div style={{ maxWidth: '290px' }}>
+			<Tooltip
+				title={tooltipTitle}
+				placement="top"
+				color="violet"
+				offsetTooltip={0}
+				tooltipDelay={{ open: 0, close: 150 }}
+				shouldShowTooltip={isTooltipVisible || false}
+			>
+				<Text className={styles.title} variant="body3">
+					{t(Questions.COUNT)}
+				</Text>
+				<Counter count={count} onChange={onChange} maxCount={maxCount} />
+			</Tooltip>
+		</div>
+	);
+};

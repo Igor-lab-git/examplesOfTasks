@@ -1,0 +1,7 @@
+@use "../../../styles/helpers" as *;
+
+.skeletonLogo {
+  &:not(:last-child) {
+    margin-bottom: rem(20);
+  }
+}

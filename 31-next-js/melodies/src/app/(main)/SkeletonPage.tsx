@@ -5,7 +5,7 @@ import style from "./TrendingSongs.module.scss";
 
 interface ISkeletonWrapper {
     countTrack: number;
-};
+}
 
 const SkeletonPage = () => {
 

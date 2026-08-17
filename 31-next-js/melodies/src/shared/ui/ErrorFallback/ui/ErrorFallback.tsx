@@ -26,7 +26,7 @@ const ErrorFallback = ({ error, resetErrorBoundary, title = "Something went wron
       </Link>
       {resetErrorBoundary && (
         <>
-          <span>Or try arain</span>
+          <span>Or try again</span>
           <button onClick={resetErrorBoundary}>try arain</button>
         </>
       )}

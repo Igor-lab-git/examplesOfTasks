@@ -1,22 +1,19 @@
-import { useEffect, useState } from "react";
+import {useMemo} from "react";
 
 const useValidateFieldInput = (valueString: string): string => {
-    const [error, setError] = useState<string | "">("");
 
-    useEffect(() => {
+    return useMemo(() => {
         const trimmed = valueString.trim();
 
         if (!trimmed || trimmed.length < 1) {
-            setError("The field must not be empty!");
+            return "The field must not be empty!";
         } else if (trimmed.length < 3) {
-            setError("Minimum of 3 characters");
+            return "Minimum of 3 characters";
         } else {
-            setError("");
+            return "";
         }
+    }, [valueString]);
 
-    }, [valueString])
-
-    return error;
 };
 
 export default useValidateFieldInput;

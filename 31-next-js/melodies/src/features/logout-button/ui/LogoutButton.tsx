@@ -1,24 +1,22 @@
 "use client";
 import Image from "next/image";
 import { useLogout } from "../lib/useLogout";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
 
 interface ILogoutButton {
+    isVisible?: boolean;
     classNameButton?: string;
     classNameLabel?: string;
     icon?: string;
     label: string;
-    isSidebar?: boolean
+    isSidebar?: boolean;
 }
 
-const LogoutButton = ({ classNameButton, classNameLabel, icon, label, isSidebar }: ILogoutButton) => {
+const LogoutButton = ({isVisible, classNameButton, classNameLabel, icon, label, isSidebar }: ILogoutButton) => {
     const { handleLogout } = useLogout();
-    const isOpen = useSelector((state: RootState) => state.sidebar.isOpen);
 
     const showLabel = () => {
         if (isSidebar) {
-            return  isOpen ? <span className={classNameLabel}>{label}</span> : null;
+            return  isVisible ? <span className={classNameLabel}>{label}</span> : null;
         } else {
             return <span className={classNameLabel}>{label}</span>;
         }

@@ -5,8 +5,9 @@ import {IAddTrackToMyPlaylist} from "@/store/types/addTrackToMyPlaylist";
 import {ITracksToPlayListByIdData} from "@/store/types/tracksToPlayListById";
 import {ILoginResponse , ILoginCredentials} from "@/store/types/auth";
 import { ITrackDetailes } from "../types/trackDetails";
+import {baseQueryWithAuth} from "@/store/lib/api/baseQueryWithAuth";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://musicfun.it-incubator.app/api/1.0";
+// const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://musicfun.it-incubator.app/api/1.0";
 
 type TLoginResponse = ILoginResponse ;
 type TILoginCredentialsQuery = ILoginCredentials;
@@ -21,19 +22,7 @@ type TTrackDetailsResponse = ITrackDetailes
 export const melodiesStoreApi = createApi({
     reducerPath: 'melodiesStoreApi',
     tagTypes: ["Playlists", "Tracks"],
-    baseQuery: fetchBaseQuery({
-        baseUrl: BASE_URL,
-        prepareHeaders: (headers) => {
-            headers.set('accept', 'application/json');
-            headers.set('api-key', process.env.NEXT_PUBLIC_API_KEY || '');
-            const token = localStorage.getItem('accessToken');
-            if (token) {
-                const cleanToken = token.replace(/^"|"$/g, '');
-                headers.set('authorization', `Bearer ${cleanToken}`);
-            }
-            return headers;
-        }
-    }),
+    baseQuery: baseQueryWithAuth,
     endpoints: (builder) => ({
         getTrendingSongs: builder.query<TTracksPublicResponse, { pageNumber: number, pageSize: number }>({
             query: ({pageNumber, pageSize}) => `playlists/tracks?pageNumber=${pageNumber}&pageSize=${pageSize}&sortBy=publishedAt&sortDirection=desc`,

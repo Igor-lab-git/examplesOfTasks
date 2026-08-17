@@ -1,0 +1,134 @@
+{
+	"edit.page.title": "Profile editing",
+	"tabs": {
+		"personal": "Personal info",
+		"about.me": "About me",
+		"skills": "Skills"
+	},
+	"photo": {
+		"title": "Profile photo",
+		"description": "Your photo will be visible to all members of the YeaHub community",
+		"update": "Update photo",
+		"delete": "Delete photo",
+		"update.full": "Update photograph",
+		"delete.full": "Delete photograph",
+		"modal": {
+			"title": "Select an area for profile photos",
+			"description": "The selected thumbnail will be used in articles, personal messages and comments.",
+			"submit": "Save the changes",
+			"click.secondary": "Change the photo",
+			"large.preview": "Large size of the avatar preview",
+			"small.preview": "Small size of the avatar preview",
+			"min.res": "Minimum image resolution: {{minRes}}",
+			"max.res": "Maximum resolution for an image: {{maxRes}}"
+		}
+	},
+	"personal": {
+		"title": "Personal information",
+		"description": "Your detailed information"
+	},
+	"links": {
+		"title": "Personal links",
+		"description": "Share your profiles on other social networks. networks"
+	},
+	"about.me": {
+		"title": "About your beloved",
+		"description": "Tell the whole community about yourself. We value a person not for his professional qualities, so write whatever you want to share.",
+		"empty": "Description is empty"
+	},
+	"skills": {
+		"title": "Your skills",
+		"description": "Show what you can do and what you're really good at",
+		"empty": "Skills not selected"
+	},
+	"form": {
+		"username": "Nickname",
+		"specialization": "IT specialty",
+		"email": "Email for communication",
+		"location": "Location",
+		"skills": "Skills",
+		"switch.specialization": "Change specialization"
+	},
+	"settings.tabs": {
+		"select.tariff": "Select tariff",
+		"change.password": "Password change",
+		"verify.email": "Verification",
+		"account": "Account"
+	},
+	"email.verification": {
+		"title": "Confirm your e-mail",
+		"description": "Confirm your e-mail to activate your account, after activation you will get access to our platform",
+		"email": "Enter e-mail",
+		"submit": "Confirm",
+		"sent.success": "The email was successfully sent to the mail",
+		"spam.message": "Check the spam: the email could have got there.",
+		"verify.stub": {
+			"title": "{{username}}, confirm your e-mail",
+			"description": "Become a part of our team! Confirm your e-mail to get access to additional features of the platform and start expanding your horizons in a community of dedicated professionals like you. Join us on the way to new heights!",
+			"link": "Confirm e-mail"
+		},
+		"success.verify.stub": {
+			"title": "Mail has been successfully confirmed",
+			"description": "Thank you for confirming your mail, now more services are available on the platform"
+		}
+	},
+	"telegram.verified": {
+		"title": "Telegram confirmed",
+		"description": "Thank you for confirming your Telegram. \n It can now be used for login",
+		"button": "Unlink your account",
+		"status": "Verified",
+		"modal": {
+			"title": "Unlink Telegram account",
+			"description": "Are you sure you want to unlink Telegram from your account?",
+			"yes": "Yes",
+			"no": "No"
+		}
+	},
+	"telegram.verification": {
+		"title": "Telegram is not linked",
+		"description": "Link your Telegram to enable quick login and receive notifications"
+	},
+	"change.password": {
+		"title": "Change your password",
+		"description": "For security reasons, or if you notice suspicious activity, change your password",
+		"label": "Enter a new password",
+		"repeat.label": "Repeat the password",
+		"placeholder": "Password"
+	},
+	"manage.profiles": {
+		"multiprofile.banner.description": "We have a multi-profile system. Each profile is tied to one specialty — this makes learning more precise and convenient. To choose another specialty, simply create a new profile. You cannot change the specialty in an existing profile.",
+		"title": "Your Profiles",
+		"open": "Go to profile",
+		"tooltip": {
+			"not.member": "Additional profiles are available to community members",
+			"max.count": "You have reached the limit of profiles you can create"
+		},
+		"modal": {
+			"delete.profile": {
+				"title": "Delete Profile",
+				"description": "All your data, progress and activity will be permanently deleted. This action cannot be undone.",
+				"label": "Enter your username to confirm",
+				"placeholder": "Enter your username",
+				"button": "Delete Profile"
+			},
+			"how.switch.specialization": {
+				"title": "How to choose a new specialization",
+				"content": [
+					"Click 'Add +'",
+					"Go to the created profile",
+					"Select a specialization for this profile",
+					"Progress will start anew, meaning training paths will be separated"
+				],
+				"button": "How to change specialization",
+				"description": "💡 This way, you can conveniently manage multiple learning paths — each specialization has its own profile and progress."
+			}
+		}
+	},
+	"tooltip": {
+		"create.profile.button": {
+			"limit.reached": "Profile limit reached",
+			"empty.specialization": "A profile without a selected specialization exists",
+			"not.member": "Available for members only"
+		}
+	}
+}

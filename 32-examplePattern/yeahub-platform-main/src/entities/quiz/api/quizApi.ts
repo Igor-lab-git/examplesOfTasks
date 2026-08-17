@@ -1,0 +1,175 @@
+import { i18n, Translation, ApiTags, baseApi, ROUTES, ExtraArgument } from '@/shared/config';
+import { route, Response } from '@/shared/libs';
+import { toast } from '@/shared/ui/Toast';
+
+import { quizApiUrls } from '../model/constants/quizConstants';
+import { getActiveQuizQuestions } from '../model/helpers/getActiveQuizQuestions';
+import { getValidActiveQuizzesFromLS } from '../model/helpers/getValidActiveQuizzesFromLS';
+import { clearActiveQuizState, setActiveQuizQuestions } from '../model/slices/activeQuizSlice';
+import {
+	CreateNewQuizParamsRequest,
+	CreateNewMockQuizParamsRequest,
+	CreateNewQuizResponse,
+	CreateNewMockQuizResponse,
+	GetActiveQuizParamsRequest,
+	GetActiveQuizResponse,
+	GetProfileQuizStatsResponse,
+	GetQuizByProfileIdParamsRequest,
+	GetQuizByProfileIdResponse,
+	GetQuizHistoryParamsRequest,
+	GetQuizHistoryResponse,
+	Answers,
+	ActiveQuiz,
+} from '../model/types/quiz';
+
+const quizApi = baseApi.injectEndpoints({
+	endpoints: (build) => ({
+		createNewQuiz: build.query<Response<CreateNewQuizResponse>, CreateNewQuizParamsRequest>({
+			query: ({ profileId, ...params }) => {
+				return {
+					url: route(quizApiUrls.createNewQuiz, profileId),
+					params: { ...params, mode: 'RANDOM' },
+				};
+			},
+			providesTags: [ApiTags.NEW_QUIZ],
+			async onQueryStarted(_, { queryFulfilled, extra, dispatch }) {
+				try {
+					await queryFulfilled;
+					const typedExtra = extra as ExtraArgument;
+					toast.success(i18n.t(Translation.TOAST_INTERVIEW_NEW_QUIZ_SUCCESS));
+					typedExtra.navigate(ROUTES.interview.new.page);
+					dispatch(baseApi.util.invalidateTags([ApiTags.HISTORY_QUIZ, ApiTags.INTERVIEW_QUIZ]));
+				} catch (error) {
+					toast.error(i18n.t(Translation.TOAST_INTERVIEW_NEW_QUIZ_FAILED));
+					// eslint-disable-next-line no-console
+					console.error(error);
+				}
+			},
+		}),
+		createNewMockQuiz: build.query<CreateNewMockQuizResponse, CreateNewMockQuizParamsRequest>({
+			query: ({ ...params }) => {
+				return {
+					url: route(quizApiUrls.createNewMockQuiz),
+					params,
+				};
+			},
+			providesTags: [ApiTags.NEW_QUIZ],
+			async onQueryStarted(_, { queryFulfilled, extra, dispatch }) {
+				try {
+					const { data: mockQuizResponse } = await queryFulfilled;
+					const parsedQuestions: Answers[] = getActiveQuizQuestions(mockQuizResponse).map(
+						(question) => ({
+							questionId: question.questionId,
+							questionTitle: question.questionTitle,
+							answer: question.answer,
+							shortAnswer: question.shortAnswer ?? '',
+							imageSrc: question.imageSrc ?? undefined,
+							skills: question.skills ?? [],
+						}),
+					);
+					dispatch(setActiveQuizQuestions({ questions: parsedQuestions }));
+					const typedExtra = extra as ExtraArgument;
+					toast.success(i18n.t(Translation.TOAST_INTERVIEW_NEW_QUIZ_SUCCESS));
+					typedExtra.navigate(ROUTES.interview.new.page);
+					dispatch(baseApi.util.invalidateTags([ApiTags.HISTORY_QUIZ, ApiTags.INTERVIEW_QUIZ]));
+				} catch (error) {
+					toast.error(i18n.t(Translation.TOAST_INTERVIEW_NEW_QUIZ_FAILED));
+					console.error(error);
+				}
+			},
+		}),
+		getActiveQuiz: build.query<ActiveQuiz, GetActiveQuizParamsRequest>({
+			query: ({ profileId, ...params }) => ({
+				url: route(quizApiUrls.getActiveQuiz, profileId),
+				params,
+			}),
+			providesTags: [ApiTags.INTERVIEW_QUIZ],
+			transformResponse(response: GetActiveQuizResponse) {
+				return response.data[0];
+			},
+			async onQueryStarted({ profileId }, { dispatch, queryFulfilled }) {
+				try {
+					const result = await queryFulfilled;
+					const { profileActiveQuiz } = getValidActiveQuizzesFromLS(profileId);
+					if (profileActiveQuiz && result.data) {
+						dispatch(
+							setActiveQuizQuestions({
+								questions: profileActiveQuiz,
+								shouldSaveToLS: false,
+							}),
+						);
+					} else {
+						dispatch(clearActiveQuizState(profileId));
+						const parsedQuestions: Answers[] = getActiveQuizQuestions(result.data).map(
+							(question) => ({
+								questionId: question.questionId,
+								questionTitle: question.questionTitle,
+								answer: question.answer,
+								shortAnswer: question.shortAnswer ?? '',
+								imageSrc: question.imageSrc ?? undefined,
+								isFavorite: question.isFavorite,
+							}),
+						);
+						dispatch(setActiveQuizQuestions({ questions: parsedQuestions, profileId }));
+					}
+				} catch (error) {
+					// eslint-disable-next-line no-console
+					console.error(error);
+				}
+			},
+		}),
+		getHistoryQuiz: build.query<
+			GetQuizHistoryResponse,
+			GetQuizHistoryParamsRequest & { uniqueKey: string }
+		>({
+			query: ({ profileId, ...params }) => {
+				return {
+					url: route(quizApiUrls.getHistoryQuiz, profileId),
+					params,
+				};
+			},
+			serializeQueryArgs: ({ endpointName, queryArgs }) => {
+				return endpointName + queryArgs.uniqueKey;
+			},
+			merge: (currentCache, newItems) => {
+				return {
+					...currentCache,
+					data: [...(currentCache.data ?? []), ...newItems.data],
+				};
+			},
+			forceRefetch({ currentArg, previousArg }) {
+				return (
+					currentArg?.uniqueKey !== previousArg?.uniqueKey ||
+					JSON.stringify(currentArg) !== JSON.stringify(previousArg)
+				);
+			},
+			providesTags: [ApiTags.HISTORY_QUIZ],
+		}),
+
+		getQuizByProfileId: build.query<GetQuizByProfileIdResponse, GetQuizByProfileIdParamsRequest>({
+			query: ({ profileId, quizId }) => {
+				return {
+					url: route(quizApiUrls.getQuizByProfileId, profileId, quizId),
+				};
+			},
+		}),
+		getProfileQuizStats: build.query<GetProfileQuizStatsResponse, string>({
+			query: (profileId) => {
+				return {
+					url: route(quizApiUrls.getProfileQuizStats, profileId),
+				};
+			},
+			providesTags: [ApiTags.INTERVIEW_STATISTICS],
+		}),
+	}),
+	overrideExisting: true,
+});
+
+export const {
+	useLazyCreateNewQuizQuery,
+	useLazyCreateNewMockQuizQuery,
+	useGetActiveQuizQuery,
+	useGetHistoryQuizQuery,
+	useGetQuizByProfileIdQuery,
+	useGetProfileQuizStatsQuery,
+} = quizApi;

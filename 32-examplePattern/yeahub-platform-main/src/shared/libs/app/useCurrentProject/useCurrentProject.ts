@@ -1,0 +1,18 @@
+import { useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
+
+export type Project = 'admin' | 'platform';
+
+export const useCurrentProject = (): Project => {
+	const location = useLocation();
+
+	const project: Project = useMemo(() => {
+		if (location.pathname.includes('admin')) {
+			return 'admin';
+		}
+
+		return 'platform';
+	}, [location]);
+
+	return project;
+};

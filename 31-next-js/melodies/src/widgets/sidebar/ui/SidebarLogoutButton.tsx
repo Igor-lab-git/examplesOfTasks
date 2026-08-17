@@ -5,22 +5,22 @@ import { LOGOUT_LINK } from "@/shared/constants/navigation";
 import style from "./Sidebar.module.scss";
 import {useHoverLinkToolTip} from "@/widgets/sidebar/lib/hooks/useHoverLinkToolTip";
 import SidebarTooltip from "@/widgets/sidebar/ui/SidebarTooltip";
-import {useAppSelector} from "@/store/hooks/hooks";
+import useSidebarProvider from "@/widgets/sidebar/models/hooks/useSidebarProvider";
 
 const SidebarLogoutButton = () => {
     const {isHovered, bind} = useHoverLinkToolTip();
-    const isOpen = useAppSelector(state => state.sidebar.isOpen);
+    const {isVisible} = useSidebarProvider();
 
     return (
         <li className={style.navigationItem} {...bind}>
-            <LogoutButton 
+            <LogoutButton
+                isVisible={isVisible}
                 icon={LOGOUT_LINK.icon}
                 label={LOGOUT_LINK.label}
                 isSidebar={true}
                 classNameButton={style.sidebarLogoutButton}
                 classNameLabel={style.sidebarLogoutButtonLabel}/>
             <SidebarTooltip
-                isOpen={isOpen}
                 isHovered={isHovered}
                 label={LOGOUT_LINK.label} />
         </li>

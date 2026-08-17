@@ -70,7 +70,7 @@ const Player = () => {
     if(!isMounted || !activeTrack || !trackUrl) return <div className={style.player}></div>;
 
         return (
-        <div className={style.player}>
+        <div className={`${style.player}`}>
             <div className={style.playerContainerInner}>
                 <div className={style.containerInfo}>
                     <TrackImage

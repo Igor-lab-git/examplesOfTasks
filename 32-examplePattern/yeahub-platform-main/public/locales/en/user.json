@@ -1,0 +1,86 @@
+{
+	"name": "Nickname",
+	"role": "Role",
+	"email": "E-mail",
+	"roles": {
+		"guest": "Guest",
+		"candidate": "Candidate",
+		"candidate.free": "Candidate-Free",
+		"candidate.premium": "Candidate-Premium",
+		"HR": "HR",
+		"admin": "Admin",
+		"author": "Author",
+		"member": "Member"
+	},
+	"user.name": "User",
+	"username": "Nickname",
+	"avatar": "Profile Photo",
+	"confirm.email": {
+		"title": "Confirm E-mail",
+		"label": "Ability to verify e-mail",
+		"confirm": "E-mail verified",
+		"unconfirm": "E-mail not verified"
+	},
+	"address": "Country, City, Street",
+	"birth.date": "Date of Birth",
+	"registration.date": "Registration Date",
+	"select": {
+		"role": {
+			"title": "Select User Role",
+			"label": "Select Tags by Role"
+		},
+		"choose": "Select specialization from the list",
+		"empty": "No options available",
+		"selected": "Selected specializations"
+	},
+	"stub": {
+		"empty": {
+			"users": {
+				"title": "No users found yet",
+				"subtitle": "Once the first user registers, they will be displayed here",
+				"submit": "Reset filters"
+			},
+			"user": {
+				"title": "No user data available",
+				"subtitle": "Please refresh the page or try the request again",
+				"submit": "Retry"
+			}
+		}
+	},
+	"filter": {
+		"role": {
+			"title": "User Roles"
+		},
+		"author": {
+			"title": "Specialization Author"
+		},
+		"email": {
+			"title": "Is Email Confirmed"
+		}
+	},
+	"edit": {
+		"success": "User updated successfully",
+		"error": "Failed to update user"
+	},
+	"subscription": {
+		"free": "Free",
+		"premium": "Community member"
+	},
+	"delete": {
+		"title": "Delete account",
+		"description": {
+			"main": "All your data, progress, and activity will be permanently deleted. This action cannot be undone.",
+			"modal": "Are you sure? This action cannot be canceled. All progress, profiles, and account information will be deleted."
+		},
+		"label": "Enter your nickname to confirm",
+		"placeholder": "Enter your nickname",
+		"button": "Delete account",
+		"admin": {
+			"title": "Confirmation of account deletion",
+			"description": {
+				"modal": "You are about to delete the user account {{ username }}. Deleting the account will result in complete loss of data. This action cannot be undone."
+			},
+			"button": "Delete"
+		}
+	}
+}

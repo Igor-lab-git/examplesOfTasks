@@ -6,7 +6,7 @@ interface IAuthRedirect {
     href: string;
     nameLink: string;
     accountQuestion?: string;
-};
+}
 
 const AuthRedirect = ({ href, nameLink, accountQuestion }: IAuthRedirect) => {
     return (

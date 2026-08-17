@@ -38,10 +38,10 @@ const InputAuth = ({
         }
         if (isFieldBlurred && validateTextError) {
             return style.isInvalid;
-        };
+        }
         if (isFieldBlurred && !validateTextError && value && value.length > 0) {
             return style.isValid;
-        };
+        }
         return "";
     };
 

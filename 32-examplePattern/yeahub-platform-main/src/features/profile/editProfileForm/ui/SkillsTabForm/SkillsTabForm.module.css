@@ -1,0 +1,15 @@
+.description {
+  flex: 1 0 350px;
+}
+  
+@media (width < 1440px) {
+  .description {
+    flex-basis: 230px;
+  }
+}
+
+@media (width < 768px) {
+  .container {
+    flex-wrap: wrap;
+  }
+}

@@ -6,7 +6,7 @@ interface IButtonAuthForm {
     typeButton: "button" | "submit" | "reset";
     isLoading: boolean;
     buttonName: string;
-};
+}
 
 const ButtonAuthForm = ({ typeButton, isLoading, buttonName = "" }: IButtonAuthForm) => {
 

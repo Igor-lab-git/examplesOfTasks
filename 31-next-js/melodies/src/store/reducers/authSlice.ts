@@ -33,10 +33,6 @@ const authSlice = createSlice({
             state.isAuthenticated = true;
             state.user = action.payload.user;
 
-            // if(action.payload.user) {
-            //     state.user = action.payload.user;
-            // };
-
             // Сохраняем в localStorage
             if (action.payload.accessToken) {
                 setValueLocalStorage("accessToken", action.payload.accessToken);
