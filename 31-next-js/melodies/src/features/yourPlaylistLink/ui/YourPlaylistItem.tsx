@@ -1,9 +1,9 @@
 import React from 'react'
 import Link from "next/link";
-import YourPlaylistCover from "@/features/yourPlaylistLink/ui/YourPlaylistCover";
-import YourPlaylistLabel from "@/features/yourPlaylistLink/ui/YourPlaylistLabel";
 import {IDataPlaylist} from "@/store/types/playLists";
 import {useGetAllYourPlaylistsQuery} from "@/store/reducers/melodiesStoreApi";
+import YourPlaylistCover from "@/features/yourPlaylistLink/ui/YourPlaylistCover";
+import YourPlaylistLabel from "@/features/yourPlaylistLink/ui/YourPlaylistLabel";
 
 interface IYourPlaylistItem {
     playlist: IDataPlaylist

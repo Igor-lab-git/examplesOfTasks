@@ -1,7 +1,6 @@
 "use client";
-import { useMenuProvider } from "@/shared/lib";
-import style from "./AvatarActions.module.scss";
 import React from "react";
+import style from "./AvatarActions.module.scss";import { useMenuProvider } from "@/shared/lib";
 
 interface IAvatarActions {
   onClick: () => void;

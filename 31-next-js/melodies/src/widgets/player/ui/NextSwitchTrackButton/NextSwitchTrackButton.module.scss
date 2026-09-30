@@ -1,0 +1,7 @@
+@use "../../../../styles/helpers" as *;
+
+.buttonNextTrack {
+  @include hover {
+    scale: var(--scale-button);
+  }
+}

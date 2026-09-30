@@ -1,17 +1,28 @@
 import React from 'react';
 import style from "./SkeletonSidebar.module.scss";
-import {SkeletonWrapper} from "@/shared";
+import {SkeletonLoader} from "@/shared";
 
 interface ISkeletonSidebar {
-    className: string;
+    classNameAside: string;
+    isVisible: boolean;
 }
 
-const SkeletonSidebar = ({className}: ISkeletonSidebar) => {
+const SkeletonSidebar = ({classNameAside, isVisible}: ISkeletonSidebar) => {
+    const width = !isVisible ? 30 : 120;
+    const height = 30;
+
+    const getCollapsedClassName = () => {
+        const className = `${style.skeletonLink} ${!isVisible ? style.collapsed : ""}`;
+        return className;
+    };
+
     return (
         <>
-            <SkeletonWrapper className={className} items={[
-                { type: "rect", width: 120, height: 30, className: style.skeletonLogo },
-                { type: "rect", count: 9, width: 120, height: 30, className: style.skeletonLogo },
+            skeletonList: string;
+            <SkeletonLoader skeletonWrapper={classNameAside} skeletonList={style.skeletonWrapperList}  items={[
+                { type: "rect", style: { width, height },  className: getCollapsedClassName() },
+                {type: "rect" as const, style: { width, height }, className: getCollapsedClassName(), count: 9
+                },
             ]} />
         </>
     );

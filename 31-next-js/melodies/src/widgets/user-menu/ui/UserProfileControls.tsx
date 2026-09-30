@@ -1,8 +1,7 @@
 "use client";
-import { POPUP_AVATAR_BUTTON } from "@/shared/constants/popupAvatarButoon";
 import UserDropdownMenu from "./UserDropdownMenu";
+import style from "./UserProfileControls.module.scss";import { POPUP_AVATAR_BUTTON } from "@/shared/constants/popupAvatarButoon";
 import { PopupUserProfile } from "@/shared";
-import style from "./UserProfileControls.module.scss";
 
 const UserProfileControls = () => {
 

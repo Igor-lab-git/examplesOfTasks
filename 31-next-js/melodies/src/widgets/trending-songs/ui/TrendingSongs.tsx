@@ -1,16 +1,16 @@
 "use client";
-import { ErrorFallback, WidgetsTitle } from "@/shared";
-import { useGetTrendingSongsQuery } from "@/store/reducers/melodiesStoreApi";
-import { Track } from "@/entities/track";
-import { CategoryWithLink } from "@/features/category-with-link";
-import WIDGET_CONFIG from "@/shared/constants/widgets-config";
-import { ReactionButtonLikeOrDislike } from "@/features/reaction-button-like-or-dislike";
-import { TrackContextMenu } from "@/features/track-context-menu";
-import { TRACK_MENU_ITEMS } from "@/shared/constants/menuItems-config";
-import "../../../styles/globals.scss";
+import { TrackRow} from "@/widgets";
+import { useState } from "react";
 import style from "./TrendingSongs.module.scss";
 import {SkeletonWrapper} from "./SkeletonWrapper"
-import { useState } from "react";
+import { CategoryWithLink } from "@/features/category-with-link";
+import { ReactionButtonLikeOrDislike } from "@/features/reaction-button-like-or-dislike";
+import { ErrorFallback, WidgetsTitle } from "@/shared";
+import WIDGET_CONFIG from "@/shared/constants/widgets-config";
+import { TRACK_MENU_ITEMS } from "@/shared/constants/menuItems-config";
+import {useGetTrendingSongsQuery} from "@/shared/lib/store/reducers/melodiesStoreApi";
+import "@/styles/globals.scss";
+import {TrackContextMenu} from "@/features/track-context-menu";
 
 const TrendingSongs = () => {
     const [countTrack, setCountTrack] = useState<number>(10)
@@ -28,7 +28,8 @@ const TrendingSongs = () => {
         />
     );
 }
-    // console.log(data, "TrendingSongs");
+    // console.log(data, "TrendingSongs");\
+
 
     return (
         <div >
@@ -40,7 +41,7 @@ const TrendingSongs = () => {
                 {data && data?.data.map((track, index) => {
                     const currentUserReaction = track.attributes.currentUserReaction === 1;
                     return (
-                        <Track
+                        <TrackRow
                             key={track.id}
                             track={track}
                             queue={tracksQueue}

@@ -1,6 +1,6 @@
 import useSidebarProvider from "@/widgets/sidebar/models/hooks/useSidebarProvider";
-import {Tooltip} from "@/shared";
 import style from "@/widgets/sidebar/ui/Sidebar.module.scss";
+import {Tooltip} from "@/shared";
 
 interface ISidebarTooltip {
     isHovered: boolean;

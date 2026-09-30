@@ -1,1 +1,0 @@
-export { default as DetailsModal } from "./ui/DetailsModal";

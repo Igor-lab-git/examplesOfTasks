@@ -1,7 +1,6 @@
-import { TOAST_POSITION } from "@/shared";
+import { TOAST_MESSAGES } from "./constants";import { TOAST_POSITION } from "@/shared";
 import { setValueLocalStorage, useMenuProvider } from "@/shared/lib";
 import { toast } from "@/shared/ui/HotToast/lib/toast";
-import { TOAST_MESSAGES } from "./constants";
 
 export const useAvatarUpload = () => {
     const { setAvatarUrl, setIsUploading } = useMenuProvider();

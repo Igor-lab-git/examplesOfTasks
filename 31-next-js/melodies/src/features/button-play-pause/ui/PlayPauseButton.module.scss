@@ -1,0 +1,11 @@
+@use "../../../styles/helpers" as *;
+
+.playPauseButton {
+  @include abs-center;
+
+  position: absolute;
+
+  @include hover {
+    scale: 1.07;
+  }
+} ;

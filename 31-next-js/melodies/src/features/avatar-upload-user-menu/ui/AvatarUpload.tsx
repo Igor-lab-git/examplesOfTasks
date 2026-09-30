@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import AvatarActions from "./AvatarActions";
+import { useAvatarUpload } from "../lib/useAvatarUpload";
+import FileInput from "./FileInput";
 import { PopupUserProfile } from "@/shared";
 import { removeValueLocalStorage } from "@/shared/lib/storage/storage";
 import { useMenuProvider } from "@/shared/lib";
-import AvatarActions from "./AvatarActions";
 import { POPUP_AVATAR_BUTTON } from "@/shared/constants/popupAvatarButoon";
-import { useAvatarUpload } from "../lib/useAvatarUpload";
-import FileInput from "./FileInput";
 
 export const AvatarUpload = () => {
     const [avatarFileInput, setAvatarFileInput] = useState<File | null>(null);

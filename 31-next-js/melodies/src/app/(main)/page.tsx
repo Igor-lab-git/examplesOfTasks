@@ -1,13 +1,14 @@
-import { TrendingSongs } from "@/widgets/trending-songs";
-import { Hero } from "@/widgets/hero";
-import HERO_IMAGES from "@/shared/constants/heroImages";
-import style from "./main.module.scss"
-import HeroHomeContent from "@/widgets/hero/ui/HeroHome/HeroHomeContent";
+// import { Suspense } from "react";
+// import SkeletonPage from "./SkeletonPage";
+import type { Metadata } from "next";import { TrendingSongs } from "@/widgets/trending-songs";
+// import { Hero } from "@/widgets/hero";
+// import HERO_IMAGES from "@/shared/constants/heroImages";
+// import style from "./main.module.scss"
+// import HeroHomeContent from "@/widgets/hero/ui/HeroHome/HeroHomeContent";
 import PlayListsPublic from "@/widgets/PlayListsPublic/PlayListsPublic";
-import { DetailsModal } from "@/features/details-modal";
-import { Suspense } from "react";
-import SkeletonPage from "./SkeletonPage";
-import type { Metadata } from "next";
+import {BaseLayoutPage, PopupTrackDetails} from "@/widgets";
+import HeroHomeContent from "@/widgets/hero/ui/HeroHome/HeroHomeContent";
+import HERO_IMAGES from "@/shared/constants/heroImages";
 
 export const metadata: Metadata= {
   title: "Melody homepage",
@@ -21,16 +22,15 @@ const Home = async () => {
   
   return (
     <>
-      <DetailsModal />
-      <Suspense fallback={<SkeletonPage />}>
-        <Hero
-          customClassName={style.customHero}
-          backgroundImage={HERO_IMAGES.home.src}>
-          <HeroHomeContent />
-        </Hero>
-      </Suspense>
-      <TrendingSongs />
-      <PlayListsPublic />
+        <BaseLayoutPage
+            backgroundImage={HERO_IMAGES.home.src}
+            showHero={true}
+            renderHero={<HeroHomeContent/>}>
+
+            <PopupTrackDetails />
+            <TrendingSongs />
+            <PlayListsPublic />
+        </BaseLayoutPage>
     </>
   );
 };

@@ -4,14 +4,14 @@ import { getValueLocalStorage } from "../storage/storage";
 
 interface IUserMenuProvider {
   children: ReactNode;
-};
+}
 
 interface IUserMenuContext {
   avatarUrl: string;
   setAvatarUrl: (value: string) => void;
   isUploading: boolean;
   setIsUploading: (value: boolean) => void;
-};
+}
 
 export const UserMenuContext = createContext<IUserMenuContext | undefined>(undefined);
 

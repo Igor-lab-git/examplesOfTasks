@@ -1,8 +1,7 @@
-import iconUserProfile from "../../../shared/assets/icons/user-profile/icon-user-profile.svg";
+import { IMenuProfileElements } from "./types";import iconUserProfile from "../../../shared/assets/icons/user-profile/icon-user-profile.svg";
 import iconSettingsProfile from "../../../shared/assets/icons/user-profile/icon-user-profile.svg";
 import iconLogoutProfile from "../../../shared/assets/icons/user-profile/icon-logout-profile.svg";
 import iconCreatePlaylistProfile from "../../../shared/assets/icons/user-profile/icon-create-playlist-profile.svg";
-import { IMenuProfileElements } from "./types";
 import { COLLECTION_LIST_NAVIGATION } from "@/shared/constants/navigation";
 
 const MENU_PROFILE_ELEMENTS: IMenuProfileElements[] = [

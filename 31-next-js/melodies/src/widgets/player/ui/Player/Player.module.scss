@@ -1,0 +1,44 @@
+@use "../../../../styles/helpers/index" as *;
+
+.player {
+  --background-color-player: #252525;
+
+  position: relative;
+  grid-area: player;
+  width: 100%;
+  height: rem(90);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--player-average-color-background);
+  border-radius: var(--border-radius-large);
+  //opacity: 0.8;
+  //filter: brightness(0.8);
+
+  .containerInner {
+    width: 100%;
+    column-gap: rem(10);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline-start: rem(16);
+    padding-inline-end: rem(16);
+
+    .containerControls {
+      display: flex;
+      justify-self: center;
+      column-gap: rem(50);
+      height: fit-content;
+    }
+
+    .containerVolume {
+      position: relative;
+      width: fit-content;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      justify-self: end;
+    }
+  }
+}
+

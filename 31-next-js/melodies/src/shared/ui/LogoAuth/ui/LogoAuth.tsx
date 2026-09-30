@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { NAVIGATION_LINKS_SIDEBAR } from "@/shared/constants/navigation";
 import Image from "next/image";
+import { NAVIGATION_LINKS_SIDEBAR } from "@/shared/constants/navigation";
 import logoImageLogin from "@/shared/assets/icons/logo/logo-image-login.svg";
 import logoImageLoginTablet from "@/shared/assets/icons/logo/media/logo-image-login-tablet.svg";
 import logoImageLoginMobile from "@/shared/assets/icons/logo/media/logo-image-login-mobile.svg";

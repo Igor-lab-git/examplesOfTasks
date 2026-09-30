@@ -1,0 +1,35 @@
+@use "../../../../styles/helpers" as *;
+
+.listInformation {
+  display: flex;
+  flex-direction: column;
+  row-gap: rem(10);
+
+  .itemRow {
+    display: block;
+
+    .itemLabel {
+      @include fluid-text(20, 16);
+
+      display: inline;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: rem(10);
+
+      &:after {
+        content: ':';
+        margin-left: rem(4);
+      }
+    }
+
+    .itemValue {
+      @include fluid-text(16, 12);
+
+      font-weight: 400;
+      display: inline;
+      overflow-wrap: break-word;
+      word-break: break-word; // 👈 занимает всё доступное место
+      color: var(--color-gray-3);
+    }
+  }
+}

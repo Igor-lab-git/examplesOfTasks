@@ -1,6 +1,5 @@
-import logoMelodiesIcon from "../../../shared/assets/icons/logo/logo-image-login.svg"
 import Image from "next/image";
-import Link from "next/link";
+import Link from "next/link";import logoMelodiesIcon from "../../../shared/assets/icons/logo/logo-image-login.svg"
 
 const NotFound = () => {
     return (

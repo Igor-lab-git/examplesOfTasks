@@ -39,28 +39,27 @@ body.no-scroll {
   overflow: hidden !important;
 }
 
-
-*::-webkit-scrollbar {
-  width: rem(16);
+ *::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
 }
 
 *::-webkit-scrollbar-track {
-  background: var(--sb-track-color);
-  border-radius: rem(16);
+    background: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--burger-color);
-  border-radius: rem(16);
+    background: transparent;
 }
 
 * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--burger-color, var(--burger-color)) var(--sb-track-color, #fff);
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE и Edge */
 }
 
 main {
-  flex-grow: 1;
+  //flex-grow: 1;
 }
 
 p,
@@ -152,4 +151,8 @@ button {
 .popup-menu-wrapper > div {
     display: block !important;
     width: 100% !important;
+}
+
+[class*="popup"] {
+  z-index: 99999 !important;
 }

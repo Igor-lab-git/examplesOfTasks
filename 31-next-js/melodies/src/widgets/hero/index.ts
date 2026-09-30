@@ -1,1 +1,1 @@
-export {default as Hero} from "./ui/HeroPage/Hero";
+export {default as HeroHomeContent} from "./ui/HeroHome/HeroHomeContent";

@@ -1,0 +1,28 @@
+@use "../styles/helpers" as *;
+
+.mainPage {
+  $padding: rem(10);
+
+  display: grid;
+  grid-template-areas:
+    "sidebar containerRoot containerRoot"
+    "sidebar player player";
+  grid-template-columns: auto 1fr;
+  gap: rem(10);
+  padding: $padding;
+
+  @include laptop {
+    grid-template-areas:
+    "sidebar containerRoot containerRoot"
+    "player player player";
+  }
+
+  @include tablet {
+    grid-template-areas:
+    "containerRoot containerRoot containerRoot"
+    "player player player"
+    "sidebar sidebar sidebar";
+    overflow: hidden;
+    height: 100vh;
+  }
+}

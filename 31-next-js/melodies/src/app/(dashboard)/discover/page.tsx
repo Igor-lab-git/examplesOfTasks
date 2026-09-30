@@ -1,22 +1,34 @@
+"use client";
 import React from 'react';
-import style from './DiscoverPage.module.scss'
+import style from "./DiscoverPage.module.scss"
+import {BaseLayoutPage} from "@/widgets";
 
 const PageDiscover = () => {
+    const [isOpen, setIsOpen] = React.useState(false);
+
+    const handleOpen = ()  => {
+        setIsOpen(prev => !prev);
+    }
+
     return (
-        <div className={style.page}>
-            <h1>PageDiscover</h1>
-            <aside className={style.aside}>
-                <h3>aside</h3>
-            </aside>
-
-            <div className={style.content}>
-                <h3>main</h3>
+        <BaseLayoutPage showHero={false}>
+            <div className={style.page}>
+                <div className={style.container}>
+                    <div
+                        className={style.line}>
+                        <div className={style.circle}></div>
+                    </div>
+                </div>
+                <button
+                    onClick={handleOpen}
+                    className={style.btn}>
+                    toggle
+                </button>
+                <div className={`${style.popup} ${isOpen ? style.open : ""}`}>
+                    <h3>I Love You Jenna!!!</h3>
+                </div>
             </div>
-
-            <div className={style.player}>
-                <h3>player</h3>
-            </div>
-        </div>
+        </BaseLayoutPage>
     );
 };
 

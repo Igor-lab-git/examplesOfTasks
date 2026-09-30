@@ -14,18 +14,18 @@ export interface IHeaderLinks {
     label: string;
     title?: string;
     question?: string;
-};
+}
 
 export interface IAuthConfig {
     buttonName: string;
     title: string;
-    question: string;
+    question: string[];
     questionLink: string;
-};
+}
 
 export interface  INavLink extends IHeaderLinks {
     icon?: string;
-};
+}
 
 export type TNavigationLinks = Record<string, INavLink>;
 export type TAuthPageConfig = Record<"login" | "signUp", IAuthConfig>;
@@ -131,13 +131,13 @@ export const AUTH_PAGES_CONFIG: TAuthPageConfig = {
     login: {
         buttonName: 'Login',
         title: "Login To Continue",
-        question: "Don't have an account? Sign Up Here",
+        question: ["Don't have an account?", "Sign Up Here"],
         questionLink: "/signUp",
     },
     signUp: {
         buttonName: 'Create An Account',
         title: "Create An Account",
-        question: "Do have an account? Login Up Here",
+        question: ["Do have an account?", "Login Up Here"],
         questionLink: "/login",
     },
 } as const;

@@ -1,22 +1,25 @@
 import React, {useEffect} from "react";
-import {ITrack} from "@/store/types/tracksPublic";
+import {ITrack} from "@/shared/lib/store/types/tracksPublic";
+import {TRepeatMode} from "@/shared/lib/store/reducers/playerSlice";
 
 const useAudioSyncTrackControl = (
     audioRef: React.RefObject<HTMLAudioElement | null>,
     isPlaying: boolean,
     activeTrack: null | ITrack,
     volume: number,
-    repeatMode: "none" | "one" | "all",
+    repeatMode: TRepeatMode,
     handleNextTrackSwitch: () => void,
+    isMuted: boolean,
     trackUrl?: string,
     isLooping?: boolean,
     ) => {
+
     // Этот эффект запускается каждый раз, когда меняется переменная `isPlaying`.
     useEffect(() => {
         const playAudio = async () => {
             if (!audioRef.current) return;
             try {
-                if (isPlaying && activeTrack) {
+                if (isPlaying&& activeTrack) {
                     // Если isPlaying = true и трек выбран, вызываем метод .play()
                    await audioRef.current.play();
                 } else {
@@ -30,7 +33,6 @@ const useAudioSyncTrackControl = (
                     console.error('Play error:', error);
                 }
             }
-
         };
         playAudio().catch((error) => console.error('PlayAudio failed:', error));
     }, [isPlaying, activeTrack, audioRef]); // ← когда isPlaying меняется, запускаем или останавливаем аудио ← срабатывает при каждом изменении isPlaying
@@ -43,6 +45,7 @@ const useAudioSyncTrackControl = (
 
         audioRef.current.src = trackUrl;  // Меняем источник аудио на новый URL. src
         audioRef.current.load(); // .load() перезагружает аудио-элемент с новым источником.
+        audioRef.current.muted = isMuted;
 
         if (wasPlayingTrack && activeTrack) {
             const playNewTrack = async () => {
@@ -51,14 +54,13 @@ const useAudioSyncTrackControl = (
                    await audioRef.current.play();  // Если музыка играла до смены трека, запускаем новый трек.
                 } catch (error) {
                     if (error instanceof Error && error.name === 'AbortError') {
-                        console.log('Track change interrupted, ignoring...');
+                        console.log('TrackRow change interrupted, ignoring...');
                     }
                 }
             }
             playNewTrack().catch((error) => console.error('PlayAudio failed:', error));
         }
-    }, [trackUrl, activeTrack, isPlaying, audioRef]); // ← зависит от URL трека
-
+    }, [trackUrl, activeTrack, audioRef, isPlaying, isMuted]); // ← зависит от URL трека
 
     // Синхронизация громкости (Redux → аудио)
     useEffect(() => {
@@ -70,28 +72,32 @@ const useAudioSyncTrackControl = (
     }, [volume, audioRef]);
 
     useEffect(() => {
+        if (!audioRef.current) return;
+        audioRef.current.muted = isMuted;
+    }, [isMuted, audioRef]);
+
+    useEffect(() => {
         if (audioRef.current) {
-            const wasPlayingTrack = isPlaying;
+            // const wasPlayingTrack = isPlaying;
 
             audioRef.current.loop = repeatMode === "one";
-            audioRef.current.load();
-
-            if (wasPlayingTrack) {
-                const playNewTrack = async () => {
-                    if (!audioRef.current) return;
-                    try {
-                        await audioRef.current.play();
-                    } catch (error) {
-                        if (error instanceof Error && error.name === 'AbortError') {
-                            console.log('Track change interrupted, ignoring...');
-                        }
-                    }
-                }
-                playNewTrack().catch((error) => console.error('PlayAudio failed:', error));
-            }
-
+            // audioRef.current.load();
+            //
+            // if (wasPlayingTrack) {
+            //     const playNewTrack = async () => {
+            //         if (!audioRef.current) return;
+            //         try {
+            //             await audioRef.current.play();
+            //         } catch (error) {
+            //             if (error instanceof Error && error.name === 'AbortError') {
+            //                 console.log('TrackRow change interrupted, ignoring...');
+            //             }
+            //         }
+            //     }
+            //     playNewTrack().catch((error) => console.error('PlayAudio failed:', error));
+            // }
         }
-    }, [audioRef, isLooping, isPlaying]);
+    }, [audioRef, isLooping, repeatMode]);
     
     useEffect(() => {
         if(!audioRef.current) return;

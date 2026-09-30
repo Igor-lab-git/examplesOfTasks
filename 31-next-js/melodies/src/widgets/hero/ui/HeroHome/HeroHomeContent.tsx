@@ -1,8 +1,8 @@
 import HeroHomeTitle from "@/widgets/hero/ui/HeroHome/HeroHomeTitle";
 import HeroHomeSubtitle from "@/widgets/hero/ui/HeroHome/HeroHomeSubtitle";
-import { LinkButton } from "@/shared";
 import style from "./HeroHome.module.scss";
-import { COLLECTION_LIST_NAVIGATION, NAVIGATION_LINKS_SIDEBAR } from "@/shared/constants/navigation";
+import {LinkButton} from "@/shared";
+import {COLLECTION_LIST_NAVIGATION, NAVIGATION_LINKS_SIDEBAR} from "@/shared/constants/navigation";
 
 const HeroHomeContent = () => {
     const formattedLabel = () => {
@@ -10,10 +10,9 @@ const HeroHomeContent = () => {
     };
 
     return (
-        <div
-            className={style.heroContainer}>
-            <HeroHomeTitle />
-            <HeroHomeSubtitle />
+        <div className={style.heroContainer}>
+            <HeroHomeTitle/>
+            <HeroHomeSubtitle/>
             <div className={style.heroContainerButtons}>
                 <LinkButton
                     href={NAVIGATION_LINKS_SIDEBAR.discover.href}

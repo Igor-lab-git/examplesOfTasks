@@ -1,0 +1,11 @@
+@use "../../../../styles/helpers" as *;
+
+.headerMenuWrapper {
+  width: 100vw;
+  height: 100vh;
+  margin-top: rem(50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: rem(15);
+}

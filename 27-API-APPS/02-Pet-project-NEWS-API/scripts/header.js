@@ -3,7 +3,7 @@ class Header {
     selectors = {
         rootElement: "[data-js-header]",
         overlayMenuElement: "[data-js-header-overlay]",
-        buttonBurgerElement: "[data-js-header-burger-button]",
+        buttonBurgerElement: "[data-js-header-burger-navigation-button]",
     };
 
     stateClasses = {

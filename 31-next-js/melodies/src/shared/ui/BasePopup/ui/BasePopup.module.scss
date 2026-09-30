@@ -1,0 +1,78 @@
+@use "../../../../styles/helpers" as *;
+
+.popup {
+  position: fixed;
+  z-index: z("max");
+  transition: all 0.4s ease;
+
+  &.center,
+  &.left,
+  &.right,
+  &.top,
+  &.bottom {
+    top: 0;
+    height: 100%;
+  }
+
+  &.open {
+    pointer-events: auto;
+  }
+
+  &.center {
+    left: 0;
+    width: 100%;
+    transform: translateX(-100%);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  &.left {
+    left: 0;
+    width: rem(400);
+    transform: translateX(-100%);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  &.right {
+    right: rem(-100);
+    width: rem(400);
+    top: rem(35);
+    height: 82vh;
+    transform: translateX(100%);
+
+    &.open {
+      right: rem(5);
+      transform: translateX(0);
+      overflow: auto;
+    }
+  }
+
+  &.top {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &.bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.buttonClose {
+  position: absolute;
+
+  &.center,
+  &.top,
+  &.left,
+  &.right {
+    top: rem(20);
+    right: rem(20);
+  }
+}

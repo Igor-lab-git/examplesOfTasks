@@ -1,5 +1,8 @@
 import { TTypeReaction } from "@/shared/constants/menuItems-config";
-import { useToggleDislikeToTrackByIdMutation, useToggleLikeToTrackByIdMutation } from "@/store/reducers/melodiesStoreApi";
+import {
+    useToggleDislikeToTrackByIdMutation,
+    useToggleLikeToTrackByIdMutation
+} from "@/shared/lib/store/reducers/melodiesStoreApi";
 
 const useToggleReactionTrack = ( typeReactionButton: Readonly<TTypeReaction>) => {
     const [toggleLike, { isLoading, isSuccess }] = useToggleLikeToTrackByIdMutation();
@@ -10,7 +13,7 @@ const useToggleReactionTrack = ( typeReactionButton: Readonly<TTypeReaction>) =>
         dislike: toggleDislike
     };
 
-    let reactionToggle = null;
+    const reactionToggle = null;
 
     return toggleMap[typeReactionButton] ;
 };

@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {BREAKPOINTS, TBreakpointKey} from "@/shared/config/media";
 
  const useMediaQuery = (query: string): boolean => {
     const [matches, setMatches] = useState(false);
@@ -17,3 +18,12 @@ import {useEffect, useState} from "react";
 };
 
 export default useMediaQuery;
+
+export const useIsLaptop = () => useMediaQuery(BREAKPOINTS.LAPTOP);
+export const useIsTablet = () => useMediaQuery(BREAKPOINTS.TABLET);
+export const useIsMobile = () => useMediaQuery(BREAKPOINTS.MOBILE);
+export const useIsMobile_s = () => useMediaQuery(BREAKPOINTS.MOBILE_S);
+
+export const useBreakPoint = (key: TBreakpointKey) => {
+    return useMediaQuery(BREAKPOINTS[key]);
+};

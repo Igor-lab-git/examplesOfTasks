@@ -1,0 +1,16 @@
+@use "../../../../styles/helpers/index" as *;
+
+.navigation {
+  max-width: rem(335);
+
+  .navigationList {
+    display: flex;
+    justify-content: space-between;
+    column-gap: fluid(35, 20);
+
+    @include laptop {
+      flex-direction: column;
+      row-gap: rem(15);
+    }
+  }
+}

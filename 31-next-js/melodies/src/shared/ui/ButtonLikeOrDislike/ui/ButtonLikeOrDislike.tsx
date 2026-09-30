@@ -1,6 +1,5 @@
 "use client";
-import { TTypeReaction } from "@/shared/constants/menuItems-config";
-import Image from "next/image";
+import Image from "next/image";import { TTypeReaction } from "@/shared/constants/menuItems-config";
 
 interface IButtonLikeOrDislike {
     istActiveButton: boolean;

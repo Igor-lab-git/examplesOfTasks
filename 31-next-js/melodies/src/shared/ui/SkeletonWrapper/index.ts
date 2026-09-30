@@ -1,1 +1,0 @@
-export {default as SkeletonWrapper} from "./ui/SkeletonWrapper"

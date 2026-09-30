@@ -1,7 +1,7 @@
-import { showToast } from "@/store/reducers/hotToastSlice";
 import { TOAST_TYPES } from "./types";
-import store from "@/store/store";
 import { TToastPosition, TTypeToastMessage } from "@/shared/constants/toastConstants";
+import store from "@/shared/lib/store/store";
+import {showToast} from "@/shared/lib/store/reducers/hotToastSlice";
 
 const show = (
     message: string,

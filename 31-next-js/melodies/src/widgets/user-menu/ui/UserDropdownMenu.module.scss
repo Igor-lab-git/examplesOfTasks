@@ -1,7 +1,7 @@
 @use "../../../styles/helpers/" as *;
 
 .dropdownMenu {
-
+    z-index: 800;
     .dropdownMenuHeader {
         padding: rem(15);
         display: flex;

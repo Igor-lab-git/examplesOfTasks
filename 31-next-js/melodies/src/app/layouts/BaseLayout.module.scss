@@ -1,0 +1,23 @@
+@use "../../styles/helpers" as *;
+
+.customHero {
+  position: relative;
+  height: rem(595);
+  //width: 100%;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.containerChildren {
+  grid-area: containerRoot;
+  width: 100%;
+  margin-block: rem(15);
+  //padding: rem(0) rem(16);
+  max-height: 85vh;
+  overflow-y: auto;
+  border: rem(1) solid var(--color-gray-2);
+  border-radius: var(--border-radius-large);
+  background-color: var(--color-gray-1);
+
+}

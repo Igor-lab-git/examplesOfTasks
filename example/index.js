@@ -46,7 +46,7 @@
 //   selectors = {
 //       rootHeaderAttribute: "[data-js-header]",
 //       overlayMenuAttribute: "[data-js-header-overlay]",
-//       burgerMenuAttribute: "[data-js-header-burger-button]",
+//       burgerMenuAttribute: "[data-js-header-burger-navigation-button]",
 //   };
 //   stateClasses = {
 //       isActive: "is-active",
@@ -256,3 +256,13 @@ console.log(this);
 
 
 
+const duration = 134;
+
+const formatDuration = (seconds) => {
+    if(!seconds || seconds <= 0) return "0:00";
+    
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${minutes}:${secs.toString().padStart(2, "0")}`;
+};
+console.log(formatDuration(duration));

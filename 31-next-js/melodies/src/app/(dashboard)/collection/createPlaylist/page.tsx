@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
-import {useCreatePlaylistMutation} from "@/store/reducers/melodiesStoreApi";
+import {useCreatePlaylistMutation} from "@/shared/lib/store/reducers/melodiesStoreApi";
+// import {useCreatePlaylistMutation} from "@/store/reducers/melodiesStoreApi";
 
 export const CreatePlaylistPage = () => {
     const [namePlayList, setNamePlayList] = useState<string>("");

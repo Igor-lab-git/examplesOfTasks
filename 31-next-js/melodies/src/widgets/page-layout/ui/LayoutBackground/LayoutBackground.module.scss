@@ -1,0 +1,10 @@
+@use "../../../../styles/helpers/index" as *;
+
+.layoutBackground {
+  padding-inline: var(--padding-base-inline);
+  background: no-repeat;
+  background-size: cover;
+  height: fluid(615, 350);
+  width: 100%;
+  border-radius: var(--border-radius-large);
+}

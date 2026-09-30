@@ -3,6 +3,23 @@
 .layoutAuth {
   margin: 0 auto;
   padding: 40px 0;
+  height: 100vh;
+  width: 100%;
+  overflow: auto;
+
+  grid-area: containerRoot;
+  margin-block: rem(15);
+  //padding: rem(0) rem(16);
+  max-height: 96vh;
+  overflow-y: auto;
+  border: rem(1) solid var(--color-gray-2);
+  border-radius: var(--border-radius-large);
+  background-color: var(--color-gray-1);
+
+  @include tablet {
+    height: 100%;
+    overflow: hidden;
+  }
 }
 
 .sectionLoginPage {

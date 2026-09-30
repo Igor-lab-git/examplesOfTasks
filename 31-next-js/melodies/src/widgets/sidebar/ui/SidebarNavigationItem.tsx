@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import {INavLink} from "@/shared/constants/navigation";
 import {usePathname} from "next/navigation";
 import style from "./Sidebar.module.scss";
 import SidebarTooltip from "@/widgets/sidebar/ui/SidebarTooltip";
 import {useHoverLinkToolTip} from "@/widgets/sidebar/lib/hooks/useHoverLinkToolTip";
 import useSidebarProvider from "@/widgets/sidebar/models/hooks/useSidebarProvider";
+import {INavLink} from "@/shared/constants/navigation";
 
 interface ISidebarNavigationItem {
     link: INavLink;
@@ -17,7 +17,6 @@ const SidebarNavigationItem = ({link}: ISidebarNavigationItem) => {
     const {isHovered, bind} = useHoverLinkToolTip();
     const {isVisible} = useSidebarProvider();
 
-    // console.log(pathName, "activePage");
     return (
         <>
             <li

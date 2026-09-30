@@ -1,8 +1,8 @@
 "use client";
 import {useEffect, useState} from 'react'
-import {useGetTrendingSongsQuery} from "@/store/reducers/melodiesStoreApi";
-import {ITrack} from "@/store/types/tracksPublic";
-import {Track} from "@/entities/track";
+import {ITrack} from "@/shared/lib/store/types/tracksPublic";
+import {useGetTrendingSongsQuery} from "@/shared/lib/store/reducers/melodiesStoreApi";
+import {TrackRow} from "@/widgets";
 
 const CategorySongs = () => {
     const [page, setPage] = useState(1);
@@ -31,7 +31,7 @@ const CategorySongs = () => {
         <div>
             <ul>
                 {uniqueTracks && uniqueTracks.map((song, index ) => (
-                    <Track
+                    <TrackRow
                         key={song.id}
                         track={song}
                         queue={tracksQueue}

@@ -1,0 +1,14 @@
+@use "../../../../styles/helpers/index" as *;
+
+.containerPlayerControls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  column-gap: rem(65);
+  flex-shrink: 0;
+
+  .buttonPlayTrack,
+  .buttonStopTrack {
+    @include square(26)
+  }
+}

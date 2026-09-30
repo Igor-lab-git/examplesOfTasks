@@ -1,0 +1,88 @@
+@use "../../../../styles/helpers" as *;
+
+.containerProgress {
+  --gray-progress: #808080FF;
+  --border-radius-s: #{rem(5)};
+  --border-radius-m: #{rem(15)};
+
+  position: absolute;
+  bottom: rem(30);
+  left: 0;
+  width: rem(4);
+  height: rem(230);
+  padding: rem(13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-m);
+  background-color: var(--color-white-alt);
+  z-index: z("toast");
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    right: -20px;
+    bottom: -10px;
+  }
+
+  .inputProgress {
+    width: rem(15);
+    cursor: pointer;
+    height: rem(10);
+  }
+}
+
+.progressBar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: rem(8);
+  height: 90%;
+  cursor: pointer;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  border-radius: var(--border-radius-s);
+  background: var(--gray-progress);
+
+  .progressBarFill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    cursor: pointer;
+    border-radius: var(--border-radius-m);
+    background-color: var(--color-pink);
+  }
+
+  .thumb {
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: rem(12);
+    height: rem(12);
+    border-radius: 50%;
+    background-color: var(--color-pink);
+
+    .toolTip {
+      position: absolute;
+      top: rem(-40);
+      right: -100%;
+      padding: rem(4)  rem(8);
+      border-radius: var(--border-radius-s);
+      border: 1px solid var(--color-black);
+      background-color: var(--gray-progress);
+    }
+  }
+
+  .toolTipRight {
+    position: absolute;
+    top: rem(-40);
+    left: 98%;
+    padding: rem(4)  rem(8);
+    border-radius: var(--border-radius-s);
+    border: 1px solid var(--color-black);
+    background-color: var(--gray-progress);
+  }
+}

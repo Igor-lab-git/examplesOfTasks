@@ -1,6 +1,5 @@
 'use client';
-import style from "./InputLogin.module.scss";
-import Image from "next/image";
+import Image from "next/image";import style from "./InputLogin.module.scss";
 
 interface IInputLogin {
     id: string;

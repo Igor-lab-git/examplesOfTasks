@@ -1,0 +1,15 @@
+@use "../../../../styles/helpers/index" as *;
+
+.sectionTrackDetails {
+  margin-top: rem(30);
+
+  &:not(:last-child) {
+    margin-bottom: rem(15);
+  }
+
+  .wrapperInfo {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(15);
+  }
+}

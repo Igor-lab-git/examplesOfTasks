@@ -1,19 +1,19 @@
 "use client";
 import { useId, useState } from 'react'
-import iconLetter from "../../../shared/assets/icons/auth/icon-letter.svg";
-import iconPassword from "../../../shared/assets/icons/auth/icon-password.svg";
-import { AUTH_PAGES_CONFIG } from "@/shared/constants/navigation";
 import { useRouter } from "next/navigation";
-import { useLoginMutation } from "@/store/reducers/melodiesStoreApi";
-import { setCredentialsActionSlice } from "@/store/reducers/authSlice";
 import useInputState from '../lib/useInputState';
 import useValidateFieldInput from '../lib/useValidateFieldInput';
-import { IErrorLoginResponse } from '@/store/types/auth';
-import { API_STATUS_RESPONSE } from '@/shared/constants/apiErrors';
-import { BadCredentialsAuthMessage } from '@/features/bad-credentials-auth-message';
-import { ButtonAuthForm, InputAuth } from '@/shared';
 import style from "./AuthForm.module.scss";
-import {useAppDispatch} from "@/store/hooks/hooks";
+import { AUTH_PAGES_CONFIG } from "@/shared/constants/navigation";
+import { API_STATUS_RESPONSE } from '@/shared/constants/apiErrors';
+import { ButtonAuthForm, InputAuth } from '@/shared';
+import {useAppDispatch} from "@/shared/lib/store/hooks/hooks";
+import {useLoginMutation} from "@/shared/lib/store/reducers/melodiesStoreApi";
+import iconLetter from "@/shared/assets/icons/auth/icon-letter.svg";
+import iconPassword from "@/shared/assets/icons/auth/icon-password.svg";
+import {setCredentialsActionSlice} from "@/shared/lib/store/reducers/authSlice";
+import {IErrorLoginResponse} from "@/shared/lib/store/types/auth";
+import {BadCredentialsAuthMessage} from "@/features";
 
 interface IAuthForm {
     isSignUp?: boolean;
@@ -61,13 +61,23 @@ const AuthForm = ({ isSignUp }: IAuthForm) => {
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (loginValidateError || passwordValidateError) return;
+        console.log('🔵 loginValidateError:', loginValidateError);
+        console.log('🔵 passwordValidateError:', passwordValidateError);
+
+        if (loginValidateError || passwordValidateError) {
+            console.log('❌ Валидация НЕ ПРОШЛА, запрос не отправлен');
+            return;
+        }
+
         try {
             const response = await loginMutation({
                 login: loginValue.inputValue,
                 password: passwordValue.inputValue,
                 rememberMe: true
             }).unwrap();
+
+            console.log(  loginValue.inputValue,
+               passwordValue.inputValue,)
 
             dispatch(setCredentialsActionSlice({
                 accessToken: response.accessToken,

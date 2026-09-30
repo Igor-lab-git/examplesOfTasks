@@ -1,11 +1,10 @@
-import type {Metadata, Viewport} from "next";
+import type { Metadata, Viewport } from "next";
 import StoreProvider from "@/storeProvider/StoreProvider";
 import "../styles/globals.scss";
-import {HotToast} from "@/shared";
-import style from "./app.module.scss";
-import {Sidebar} from "@/widgets/sidebar";
-import {Player} from "@/widgets";
+import style from "./RootLayout.module.scss";
+import { Sidebar } from "@/widgets/sidebar";
 import SidebarProvider from "@/widgets/sidebar/models/context/SidebarProvider";
+import { HotToast } from "@/shared";
 
 export const metadata: Metadata = {
     title: "App Melodies",
@@ -23,27 +22,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    width: "device-width", initialScale: 1,
+    width: "device-width",
+    initialScale: 1,
     themeColor: "#000000",
 };
 
-export default function RootLayout({children,}: Readonly<{ children: React.ReactNode; }>) {
-    return (<html lang="en">
-        <body>
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    return (
+        <html lang="en" suppressHydrationWarning>
+        <body suppressHydrationWarning>
         <StoreProvider>
-            <HotToast/>
+            <HotToast />
             <main className={style.mainPage}>
                 <SidebarProvider>
-                    <Sidebar/>
+                    <Sidebar />
                 </SidebarProvider>
-                <div className={`${style.containerChildren}`}>
-                    {children}
-                </div>
-                <Player/>
+                {children}
             </main>
         </StoreProvider>
         </body>
         </html>
     );
 }
-

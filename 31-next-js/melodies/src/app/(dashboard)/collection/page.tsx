@@ -1,7 +1,7 @@
 import Image from "next/image";
-import plusIconCreatePlaylist from "../../../shared/assets/icons/collection/createPlayList/plus_create_play_list.svg";
 import style from "./CollectionPage.module.scss";
 import { YourPlayListLink } from "@/features/yourPlaylistLink";
+import plusIconCreatePlaylist from "../../../shared/assets/icons/collection/createPlayList/plus_create_play_list.svg";
 import { LinkButton } from "@/shared";
 import { COLLECTION_LIST_NAVIGATION } from "@/shared/constants/navigation";
 

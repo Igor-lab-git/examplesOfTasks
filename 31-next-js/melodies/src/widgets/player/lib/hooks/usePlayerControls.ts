@@ -1,34 +1,25 @@
+import {RefObject} from "react";
+import {useAppDispatch, useAppSelector} from "@/shared/lib/store/hooks/hooks";
 import {
     nextTrackSwitch,
     prevTrackSwitch,
     setCurrentTimes,
     setToggleMute,
     setVolume,
-    toggleIsPlaying,
-} from "@/store/reducers/playerSlice";
-import React, {RefObject} from "react";
-import {useDispatch, useSelector} from "react-redux";
-import {RootState} from "@/store/store";
+} from "@/shared/lib/store/reducers/playerSlice";
+// import {RootState} from "@/store/store";
 
 interface IUsePlayerControlsProps {
     audioRef: RefObject<HTMLAudioElement | null>;
 }
 
 const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
-    const dispatch = useDispatch();
-
-    const { activeTrack, isMuted } = useSelector((state: RootState) => state.player);
-    // Главная функция для кнопки Play/Pause.
-
-    const togglePlay = () => {
-        if(activeTrack) {
-            dispatch(toggleIsPlaying());
-        }
-    };
+    const dispatch = useAppDispatch();
+    const { isMuted } = useAppSelector((state) => state.player);
 
     // Вызывается при изменении ползунка прогресса (перемотка).
-    const handleProgressChange  = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const newTime = Number(e.target.value);
+    const handleProgressChange  = (newTime: number) => {
+        // const newTime = Number(e.target.value);
         if (audioRef.current) {
             // Обновляем время в самом аудио-элементе.
             audioRef.current.currentTime = newTime;
@@ -38,9 +29,9 @@ const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
     };
 
     // Вызывается при изменении ползунка громкости.
-    const handleVolume = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleVolume = (newTime: number) => {
         // Сохраняем новое значение громкости в Redux.
-        dispatch(setVolume(Number(e.target.value)));
+        dispatch(setVolume(Number(newTime)));
     };
 
     // Вызывается при клике по кнопке mute/unmute.
@@ -63,7 +54,6 @@ const usePlayerControls = ({ audioRef }: IUsePlayerControlsProps) => {
     };
 
     return {
-        togglePlay,
         handleProgressChange,
         handleVolume,
         handleToggleMuted,

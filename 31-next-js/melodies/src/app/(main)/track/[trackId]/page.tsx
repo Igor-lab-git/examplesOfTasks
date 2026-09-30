@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { TrackDetails } from "@/widgets/track-detaileds";
 import { ErrorBoundary } from 'react-error-boundary';
-import { ErrorFallback } from '@/shared';
 import { error } from 'console';
+import { TrackDetails } from "@/widgets/track-detaileds";
+import { ErrorFallback } from '@/shared';
 
 interface PlaylistPageProps {
     params: {
@@ -14,7 +14,7 @@ export const generateMetadata = async ({ params }: PlaylistPageProps): Promise<M
     const { trackId } = await params;
     return {
         title: {
-            default: "Track Details",
+            default: "TrackRow Details",
             absolute: `Track Details Page, trackId: ${trackId}`,
         },
         description: `Track Details Page, trackId: ${trackId}`,

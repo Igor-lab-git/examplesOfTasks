@@ -1,19 +1,19 @@
 import React from 'react'
 import Image from "next/image";
+import Skeleton from 'react-loading-skeleton';
 import iconEmptyPosterTrack from "@/shared/assets/icons/collection/play_list/icon_enpty_poster_play_list.svg";
 import style from "./AvatarTrack.module.scss";
-import Skeleton from 'react-loading-skeleton';
 
 interface IAvatarTrack {
-    image: string;
+    imageTrack: string;
 }
 
-const AvatarTrack = ({image}: IAvatarTrack) => {
+const AvatarTrack = ({imageTrack}: IAvatarTrack) => {
     return (
         <div className={style.containerImage}>
             <Image
                 className={style.image}
-                src={image || iconEmptyPosterTrack || <Skeleton />}
+                src={imageTrack || iconEmptyPosterTrack || <Skeleton />}
                 alt="poster of track"
                 width={40}
                 height={40}/>

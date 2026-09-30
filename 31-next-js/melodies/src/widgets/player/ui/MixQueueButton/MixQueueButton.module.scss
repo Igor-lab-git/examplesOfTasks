@@ -1,0 +1,7 @@
+@use "../../../../styles/helpers/index" as *;
+
+.mixQueueButton {
+  @include hover {
+    scale: var(--scale-button);
+  }
+}

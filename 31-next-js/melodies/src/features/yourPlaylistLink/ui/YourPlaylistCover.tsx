@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from "next/image";
-import iconPosterPlayListIsEmpty from "@/shared/assets/icons/collection/play_list/icon_enpty_poster_play_list.svg";
 import {IMain} from "@/store/types/common";
+import iconPosterPlayListIsEmpty from "@/shared/assets/icons/collection/play_list/icon_enpty_poster_play_list.svg";
 
 interface  IYourPlaylistCover {
     imagesList: IMain[]

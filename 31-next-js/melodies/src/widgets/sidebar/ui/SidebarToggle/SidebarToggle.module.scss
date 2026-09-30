@@ -1,0 +1,32 @@
+@use "../../../../styles/helpers" as *;
+
+.buttonToggleSidebar {
+  position: absolute;
+  right: rem(-15);
+  top: rem(25);
+  padding: rem(8);
+  border-radius: rem(10);
+  background-color: var(--color-gray-2);
+  color: var(--color-white);
+  z-index: z("sidebar");
+
+  @include hover {
+    opacity: 0.8;
+  }
+
+  .arrowIcon {
+    display: inline-flex;
+    width: rem(10);
+    height: rem(10);
+    border: rem(2) solid var(--color-white);
+    border-top: 0;
+    border-right: 0;
+    transform: rotate(45deg);
+    transform: translate(25%, 0%) rotate(45deg);
+    transition: var(--transition-duration);
+
+    &.open {
+      transform: translate(-25%, 0%) rotate(225deg);
+    }
+  }
+}

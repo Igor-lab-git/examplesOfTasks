@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import YourPlaylistItem from "@/features/yourPlaylistLink/ui/YourPlaylistItem";
-import {useGetAllYourPlaylistsQuery} from "@/store/reducers/melodiesStoreApi";
+import {useGetAllYourPlaylistsQuery} from "@/shared/lib/store/reducers/melodiesStoreApi";
 
 const YourPlayListLink = () => {
 

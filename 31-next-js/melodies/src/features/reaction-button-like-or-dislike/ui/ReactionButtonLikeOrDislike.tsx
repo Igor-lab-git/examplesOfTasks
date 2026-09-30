@@ -1,7 +1,7 @@
 "use client";
 import { useState } from 'react'
-import { ButtonLikeOrDislike } from "@/shared/ui/ButtonLikeOrDislike";
 import useToggleReactionTrack from '../model/useToggleReactionTrack';
+import { ButtonLikeOrDislike } from "@/shared/ui/ButtonLikeOrDislike";
 import { TTypeReaction } from '@/shared/constants/menuItems-config';
 
 export interface IReactionButtonLike {

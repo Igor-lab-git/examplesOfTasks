@@ -1,0 +1,36 @@
+@use "../../../../styles/helpers" as *;
+
+.buttonClose {
+  $size: #{rem(35)};
+
+  @include square($size);
+
+  position: relative;
+  border-radius: rem(50);
+  z-index: z("modal");
+  opacity: 0.8;
+  background-color: var(--color-white);
+
+  @include hover {
+    opacity: 1;
+  };
+
+  &:before,
+  &:after {
+    @include abs-center;
+
+    content: "";
+    width: 50%;
+    height: rem(2);
+    border-radius: rem(10);
+    background-color: var(--color-black);
+  }
+
+  &:before {
+    rotate: 45deg;
+  }
+
+  &:after {
+    rotate: -45deg;
+  }
+}

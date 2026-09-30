@@ -1,9 +1,9 @@
 import React, {useEffect} from "react";
-import {setCurrentTimes, setDuration} from "@/store/reducers/playerSlice";
-import {useDispatch} from "react-redux";
+import {setCurrentTimes, setDuration} from "@/shared/lib/store/reducers/playerSlice";
+import {useAppDispatch} from "@/shared/lib/store/hooks/hooks";
 
 const useAudioEvents = (audioRef: React.RefObject<HTMLAudioElement | null>, trackUrl?: string) => {
-   const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     // Запускается при монтировании компонента или изменении `trackUrl` или `dispatch`.
     useEffect(() => {
         if(!audioRef.current) return;

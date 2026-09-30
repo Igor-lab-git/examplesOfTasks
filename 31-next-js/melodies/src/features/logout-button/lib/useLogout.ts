@@ -1,6 +1,6 @@
-import { logoutActionSlice } from "@/store/reducers/authSlice";
-import { useLogoutMutation } from "@/store/reducers/melodiesStoreApi";
 import { useDispatch } from "react-redux";
+import {useLogoutMutation} from "@/shared/lib/store/reducers/melodiesStoreApi";
+import {logoutActionSlice} from "@/shared/lib/store/reducers/authSlice";
 
 export const useLogout = () => {
     const dispatch = useDispatch();

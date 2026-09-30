@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
                 protocol: 'https',
                 hostname: 'i.ibb.co',
             },
+            {
+                protocol: 'https',
+                hostname: 'api.escuelajs.co',
+                port: '',
+                pathname: '/**', // Разрешаем все пути внутри этого хоста
+            },
         ],
     },
 };

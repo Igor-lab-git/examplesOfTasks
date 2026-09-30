@@ -1,0 +1,12 @@
+@use "../../../../styles/helpers/index" as *;
+
+.headerContainer {
+  position: absolute;
+  width: 100%;
+  padding: rem(15) rem(25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: rem(20);
+}
+

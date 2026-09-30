@@ -1,7 +1,7 @@
 "use client";
-import {createContext, useState} from 'react';
+import {createContext, ReactNode, useState} from 'react';
 import {getValueLocalStorage, setValueLocalStorage} from "@/shared/lib";
-import useMediaQuery from "@/shared/lib/hooks/useMediaQuery";
+import useMediaQuery, {useIsLaptop} from "@/shared/lib/hooks/useMediaQuery";
 
 interface ISidebarContext {
     isLaptop: boolean;
@@ -10,7 +10,7 @@ interface ISidebarContext {
 }
 
 interface ISidebarProvider {
-    children: React.ReactNode;
+    children: ReactNode;
 }
 
 const SIDEBAR_PROVIDER_KEY = "sidebar"
@@ -22,7 +22,7 @@ const SidebarProvider = ({children}: ISidebarProvider) => {
        const getValue =  getValueLocalStorage(SIDEBAR_PROVIDER_KEY);
         return getValue !== null && getValue !== undefined && typeof getValue === "boolean" ? getValue : true;
     });
-    const isLaptop = useMediaQuery('(max-width: 1024.98px)');
+    const isLaptop = useIsLaptop();
 
     const isVisible = isLaptop ? false : isOpen;
 
@@ -32,7 +32,7 @@ const SidebarProvider = ({children}: ISidebarProvider) => {
             setValueLocalStorage(SIDEBAR_PROVIDER_KEY, newValue);
             return newValue;
         });
-    }
+    };
 
     return (
         <SidebarContext.Provider value={{isLaptop, isVisible, toggleSidebar}}>

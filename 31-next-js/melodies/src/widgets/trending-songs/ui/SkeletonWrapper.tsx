@@ -3,11 +3,11 @@
 import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import style from "./TrendingSongs.module.scss";
-import TrackSkeleton from "../../../entities/track/ui/TrackSceleton";
+import TrackSkeleton from "@/widgets/track-row/ui/TrackSceleton/TrackSceleton";
 
 interface ISkeletonWrapper {
     countTrack: number;
-};
+}
 
 export const SkeletonWrapper = ({ countTrack }: ISkeletonWrapper) => {
 

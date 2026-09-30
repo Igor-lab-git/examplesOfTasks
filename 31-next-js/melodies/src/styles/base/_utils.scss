@@ -51,3 +51,55 @@
 .light {
   background-color: #fff;
 }
+
+// styles/scrollbar.scss
+
+// ===== ПОЛОСА ПОЯВЛЯЕТСЯ ПРИ НАВЕДЕНИИ =====
+.custom-scroll {
+  overflow-y: auto;
+
+  // Всегда резервируем место под полосу (ЧТОБЫ НЕ ПРЫГАЛО)
+  scrollbar-gutter: stable; // ← ГЛАВНОЕ! Не даёт контенту прыгать
+
+  // Chrome, Safari, Edge
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent; // Скрыта по умолчанию
+    border-radius: 10px;
+    transition: background 0.3s ease;
+  }
+
+  // При наведении на блок — полоса появляется
+  @include hover {
+    &::-webkit-scrollbar-thumb {
+      background: var(--color-pink);
+    }
+  }
+
+  // Когда скроллят — полоса появляется
+  &:active,
+  &:focus-within {
+    &::-webkit-scrollbar-thumb {
+      background: var(--color-pink);
+    }
+  }
+
+  // Firefox
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s ease;
+
+  @include hover {
+    scrollbar-color: var(--color-pink) transparent;
+  }
+}

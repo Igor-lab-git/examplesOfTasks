@@ -1,10 +1,12 @@
-import React from 'react'
+import React from 'react';
+import BaseLayout from "@/app/layouts/BaseLayout";
 
 const CollectionLayout = ({children}: { children: React.ReactNode }) => {
     return (
         <div>
-            <h2>CollectionLayout</h2>
-            {children}
+            <BaseLayout>
+                {children}
+            </BaseLayout>
         </div>
     )
 };

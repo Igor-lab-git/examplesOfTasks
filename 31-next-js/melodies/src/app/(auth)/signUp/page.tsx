@@ -1,8 +1,7 @@
-import { LogoAuth } from "@/shared/ui/LogoAuth";
-import { NAVIGATION_AUTH_LINKS } from "@/shared/constants/navigation";
-import { AuthForm, AuthTitle } from "@/features";
-import { AuthRedirect } from "@/shared";
 import style from "@/app/(auth)/authMain.module.scss";
+import { AuthForm, AuthTitle } from "@/features";import { LogoAuth } from "@/shared/ui/LogoAuth";
+import {AUTH_PAGES_CONFIG, NAVIGATION_AUTH_LINKS} from "@/shared/constants/navigation";
+import { AuthRedirect } from "@/shared";
 
 export const metadata = {
     title: "App Melodies Registration page",
@@ -19,7 +18,7 @@ const SignUpPage = () => {
             <AuthForm
                 isSignUp={true} />
             <AuthRedirect
-                accountQuestion={NAVIGATION_AUTH_LINKS.signUp.question}
+                accountQuestion={AUTH_PAGES_CONFIG.signUp.question}
                 href={NAVIGATION_AUTH_LINKS.login.href}
                 nameLink={NAVIGATION_AUTH_LINKS.login.label} />
         </section>

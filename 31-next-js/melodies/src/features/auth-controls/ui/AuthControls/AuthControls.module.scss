@@ -1,0 +1,13 @@
+@use "../../../../styles/helpers/index" as *;
+
+.navigationAuth {
+  .navigationList {
+    display: flex;
+    column-gap: rem(15);
+
+    @include laptop {
+      flex-direction: column;
+      row-gap: rem(20);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@rsujs/dynamic-skeleton": "^0.1.0",
+    "react-loading-skeleton": "^3.5.0"
+  }
+}

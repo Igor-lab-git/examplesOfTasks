@@ -1,0 +1,18 @@
+@use "../../../../styles/helpers/index" as *;
+
+.modal {
+    padding:  rem(20);
+    transform: translateX(35vw);
+    transition: transform 0.5s ease;
+    z-index: 1000;
+    transition-duration: var(--transition-duration);
+    background-color: #000;
+    border-radius: 10px;
+    overflow-y: hidden;
+}
+
+.modal.show {
+    transform: translateX(0);
+    right: 0;
+    opacity: 1;
+}

@@ -10,6 +10,9 @@
   --color-gray-2: #363636;
   --color-gray-3: #B5B0B0;
   --color-pink: #EE10B0;
+  --color-pink-light: rgba(238, 16, 176, 0.5); // 50% прозрачности
+  --color-pink-light-30: rgba(238, 16, 176, 0.3); // 30% прозрачности
+  --color-pink-light-10: rgba(238, 16, 176, 0.1); // 10% прозрачности
   --color-blue: #0E9EEF;
 
   --color-red: red;
@@ -18,7 +21,9 @@
 
   --border-radius-small: #{rem(4)};
   --border-radius-middle: #{rem(8)};
-  --border-radius-large: #{rem(14)};
+  --border-radius-large: #{rem(15)};
+
+  --padding-base-inline: #{rem(25)};
 
   --font-family: "Inter", sans-serif;
 
@@ -30,6 +35,8 @@
   --border-radius: #{rem(8)};
 
   --transition-duration: 0.3s;
+
+  --scale-button: #{1.1};
 }
 
 

@@ -1,0 +1,17 @@
+$z-index: (
+        'dropdown': 100,
+        'sticky': 200,
+        'header': 300,
+        'sidebar': 400,
+        'modal-overlay': 500,
+        'modal': 600,
+        'toast': 700,
+        'tooltip': 800,
+        'loader': 900,
+        'max': 9999
+);
+
+
+@function z($layer) {
+  @return map-get($z-index, $layer);
+}

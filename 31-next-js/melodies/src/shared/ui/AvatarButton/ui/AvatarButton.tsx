@@ -1,9 +1,8 @@
 "use client";
-import { UserAvatar } from "../../UserAvatar";
+import Image from "next/image";import { UserAvatar } from "../../UserAvatar";
 import style from "./AvatarButton.module.scss"
 import { TPopupTrigger } from "@/shared/constants/popupAvatarButoon";
 import iconCamera from "../../../assets/icons/user-profile/icon-camera.svg";
-import Image from "next/image";
 
 interface IAvatarButton {
     className?: string;

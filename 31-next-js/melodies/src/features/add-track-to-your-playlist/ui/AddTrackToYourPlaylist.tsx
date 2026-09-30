@@ -1,9 +1,12 @@
 "use client";
 import { useState } from 'react'
-import { useAddTrackToMyPlaylistMutation, useGetAllYourPlaylistsQuery } from "@/store/reducers/melodiesStoreApi";
-import style from "./AddTrackToYourPlaylist.module.scss"
 import { PopupMenu } from '@codeshumon/popup-menu';
+import style from "./AddTrackToYourPlaylist.module.scss"
 import { ContextPopupButton } from '@/shared/ui/ContexMenutPopupButton';
+import {
+    useAddTrackToMyPlaylistMutation,
+    useGetAllYourPlaylistsQuery
+} from "@/shared/lib/store/reducers/melodiesStoreApi";
 
 export interface IAddTrackToYourPlaylist {
     trackId: string;

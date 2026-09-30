@@ -1,12 +1,11 @@
 "use client";
-import {AvatarUpload} from "@/features/avatar-upload-user-menu";
+import "../../../styles/globals.scss";
 import MENU_PROFILE_ELEMENTS from "../lib/menuConfig";
-import {LogoutButton} from "@/features/logout-button";
 import UserMenuItem from "./UserMenuItem";
 import UserMenuLink from "./UserMenuLink";
+import style from "./UserDropdownMenu.module.scss";import {AvatarUpload} from "@/features/avatar-upload-user-menu";
+import {LogoutButton} from "@/features/logout-button";
 import {UserDisplayName} from "@/shared";
-import style from "./UserDropdownMenu.module.scss";
-import "../../../styles/globals.scss";
 
 const UserDropdownMenu = () => {
 

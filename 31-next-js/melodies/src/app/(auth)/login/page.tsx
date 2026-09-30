@@ -1,8 +1,7 @@
-import { LogoAuth } from "@/shared/ui/LogoAuth";
+import style from "../authMain.module.scss";
+import { AuthForm, AuthTitle } from "@/features";import { LogoAuth } from "@/shared/ui/LogoAuth";
 import { AUTH_PAGES_CONFIG, NAVIGATION_AUTH_LINKS } from "@/shared/constants/navigation";
 import { AuthRedirect } from "@/shared";
-import { AuthForm, AuthTitle } from "@/features";
-import style from "../authMain.module.scss";
 
 export const metadata = {
     title: "App Melodies, Log in",

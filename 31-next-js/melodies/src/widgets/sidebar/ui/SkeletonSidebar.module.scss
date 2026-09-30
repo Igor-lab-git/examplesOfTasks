@@ -1,7 +1,38 @@
 @use "../../../styles/helpers" as *;
 
-.skeletonLogo {
+.skeletonWrapperList {
+  display: flex;
+  flex-direction: column;
+  row-gap: rem(10);
+
+  @include tablet {
+    flex-direction: row;
+    width: 97vw;
+    justify-content: space-between;
+  }
+}
+
+.skeletonLink {
+  width: 120px !important;
+  height: 30px !important;
+
+  &.collapsed {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  @include laptop {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
   &:not(:last-child) {
     margin-bottom: rem(20);
   }
+}
+
+.collapsed {
+  align-items: center;
+  width: 30px !important;
+  height: 30px !important;
 }

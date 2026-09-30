@@ -6,7 +6,7 @@ export const useMenuProvider = () => {
 
     if (!context) {
         throw new Error("useMenuProvider must be used within UserMenuProvider")
-    };
+    }
 
     return {
         avatarUrl: context.avatarUrl,

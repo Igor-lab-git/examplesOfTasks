@@ -6,14 +6,14 @@ configDotenv(); // ДЛЯ подгрузки переменных из .env
 const verifyToken = (req, res, next) => {
     if(req.method === "OPTIONS") {
        return next();
-    };
+    }
 
     try {
         const token = req.headers.authorization.split(" ")[1] // вытаскиваем закодированный токен потом чтобы Bearer token(sasasdsdas)
 
         if(!token) {
             return res.status(401).json({message: "Не авторизован :("})
-        };
+        }
 
         const decoded = jwt.verify(token, process.env.SECRET_JWT_KEY); //содержит расшифрованные данные из токена
 

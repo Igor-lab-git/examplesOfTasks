@@ -1,10 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { createPortal } from "react-dom";
-import { RootState } from "@/store/store";
-import { hideToast } from "@/store/reducers/hotToastSlice";
 import style from "./HotToast.module.scss";
+import {hideToast} from "@/shared/lib/store/reducers/hotToastSlice";
+import {useAppDispatch, useAppSelector} from "@/shared/lib/store/hooks/hooks";
 
 const ICONS: Record<string, string> = {
     success: "✅",
@@ -16,8 +15,8 @@ const ICONS: Record<string, string> = {
 const HotToast = () => {
     const [isMounted, setIsMounted] = useState<boolean>(false);
     const [showClass, setShowClass] = useState(false);
-    const dispatch = useDispatch();
-    const { message, isVisible, typeToast, position, duration } = useSelector((state: RootState) => state.hotToast)
+    const dispatch = useAppDispatch();
+    const { message, isVisible, typeToast, position, duration } = useAppSelector((state) => state.hotToast);
 
     useEffect(() => {
         requestAnimationFrame(() => setIsMounted(true))

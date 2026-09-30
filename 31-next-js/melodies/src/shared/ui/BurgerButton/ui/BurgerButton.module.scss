@@ -1,0 +1,40 @@
+@use "../../../../styles/helpers" as *;
+
+.burgerButton {
+  $size: #{rem(40)};
+
+  @include square($size);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  transition: var(--transition-duration);
+
+  span {
+    display: block;
+  }
+}
+
+.lines {
+  span {
+    width: 80%;
+    height: rem(2);
+    border-radius: rem(10);
+    background-color: var(--color-pink);
+  };
+}
+
+.dots {
+  $size: #{rem(35)};
+
+  @include square($size);
+  span {
+    $size: #{rem(5)};
+
+    @include square($size);
+
+    border-radius: 50%;
+    background-color: var(--color-blue);
+  };
+}
