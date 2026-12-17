@@ -1,0 +1,9 @@
+@use "../../../../styles/helpers" as *;
+
+.player {
+  position: relative;
+  grid-area: player;
+  width: 100%;
+  height: rem(90);
+  border-radius: var(--border-radius-large);
+}

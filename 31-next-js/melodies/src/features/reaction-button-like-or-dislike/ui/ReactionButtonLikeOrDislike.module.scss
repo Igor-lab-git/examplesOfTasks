@@ -1,0 +1,12 @@
+@use "../../../styles/helpers" as *;
+
+.reactionButton {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    cursor: pointer;
+  }
+}

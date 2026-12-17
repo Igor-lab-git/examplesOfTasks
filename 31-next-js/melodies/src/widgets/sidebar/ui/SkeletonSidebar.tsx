@@ -1,3 +1,4 @@
+"use client";
 import React from 'react';
 import style from "./SkeletonSidebar.module.scss";
 import {SkeletonLoader} from "@/shared";
@@ -12,17 +13,14 @@ const SkeletonSidebar = ({classNameAside, isVisible}: ISkeletonSidebar) => {
     const height = 30;
 
     const getCollapsedClassName = () => {
-        const className = `${style.skeletonLink} ${!isVisible ? style.collapsed : ""}`;
-        return className;
+        return`${style.skeletonLink} ${!isVisible ? style.collapsed : ""}`;
     };
 
     return (
         <>
-            skeletonList: string;
             <SkeletonLoader skeletonWrapper={classNameAside} skeletonList={style.skeletonWrapperList}  items={[
                 { type: "rect", style: { width, height },  className: getCollapsedClassName() },
-                {type: "rect" as const, style: { width, height }, className: getCollapsedClassName(), count: 9
-                },
+                {type: "rect" as const, style: { width, height }, className: getCollapsedClassName(), count: 9},
             ]} />
         </>
     );

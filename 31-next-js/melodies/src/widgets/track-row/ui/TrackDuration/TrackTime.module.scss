@@ -1,7 +1,10 @@
 @use "../../../../styles/helpers/index" as *;
 
 .trackTimeWrapper {
+--size: 2.5rem;
+
+  @include square(var(--size));
   display: flex;
-  justify-content: end;
- 
+  justify-content: center;
+  align-items: center;
 }

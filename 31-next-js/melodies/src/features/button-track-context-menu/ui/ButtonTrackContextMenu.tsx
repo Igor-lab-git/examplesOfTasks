@@ -1,5 +1,6 @@
 "use client";
 import style from "./ButtonTrackContextMenu.module.scss";
+import {BaseButton} from "@/shared";
 
 // interface IButtonTrackContextMenu {
 //     trackId: string;
@@ -9,9 +10,8 @@ import style from "./ButtonTrackContextMenu.module.scss";
 const ButtonTrackContextMenu = () => {
 
     return (
-        <button
-            style={{}}
-            aria-label="Лайкнуть трек"
+        <BaseButton
+            ariaLabel={"Лайкнуть трек"}
             aria-hidden="true"
             aria-live="off"
             type="button"
@@ -19,7 +19,7 @@ const ButtonTrackContextMenu = () => {
             <span className={style.buttonLine}></span>
             <span className={style.buttonLine}></span>
             <span className={style.buttonLine}></span>
-        </button>
+        </BaseButton>
     )
 };
 

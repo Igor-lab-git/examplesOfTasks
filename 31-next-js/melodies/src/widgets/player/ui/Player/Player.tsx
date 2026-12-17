@@ -15,6 +15,7 @@ import {useAppSelector} from "@/shared/lib/store/hooks/hooks";
 import TrackCard from "@/entities/track-card";
 import style from "./Player.module.scss";
 import {useDominantColor} from "@/widgets/player/lib/hooks/useDominantColor";
+import SkeletonPlayer from "@/widgets/player/ui/SkeletonPlayer/SkeletonPlayer";
 
 const Player = () => {
     const audioRef = useRef<HTMLAudioElement>(null);  //содержать ссылку на DOM-элемент <audio чтобы напрямую управлять воспроизведением (play, pause, менять src) //useRef создает объект, который сохраняется между рендерами.
@@ -65,7 +66,7 @@ const Player = () => {
     const { color } = useDominantColor(activeTrack?.attributes?.images?.main[0]?.url);
     const bgColor = color?.hex;
 
-    if(!isMounted || !activeTrack || !trackUrl) return <div className={style.player}></div>;
+    if(!isMounted || !activeTrack || !trackUrl) return <SkeletonPlayer/>;
 
         return (
             <section

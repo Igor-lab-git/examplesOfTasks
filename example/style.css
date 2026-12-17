@@ -1,90 +1,67 @@
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.container {
-    display: grid;
-    grid-template-areas:
-            "aside main main"
-            "aside player player";
-    gap: 1rem;
+.body {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, #f12711, #f5af19);
 }
 
-.aside {
-    width: 200px;
-    height: 100vh;
-    padding: 30px;
-    background-color: burlywood;
-    grid-area: aside;
+.calculator {
+  margin: 0 auto;
+
+  width: 375px;
+  height: 812px;
+  padding: 35px 20px;
+  border-radius: 60px;
+  background-color: #252b38;
 }
 
-.list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    list-style: none;
-    font-size: 20px;
-    font-weight: 600;
+.display {
+  font-weight: 600;
+  font-size: 28px;
+  height: 335px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 15px 20px;
+  color: #fff;
 }
 
-
-.main {
-    background-color: lightslategrey;
-    color: #0a0a18;
-    font-size: 20px;
-    font-weight: 600;
-    overflow: auto;
-    max-height: 90vh;
-    grid-area: main;
-
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
-.player {
-    width: 100%;
-    height: 60px;
-    background-color: blue;
-    grid-area: player;
-}
-/*===============*/
-
-.wrapper {
-    display: grid;
-    /*grid-template-columns:  1fr minmax(300px, 450px) 1fr;*/
-    grid-template-columns:  1fr 1fr;
-    grid-auto-rows: 50px;
-
+.button {
+  font-weight: 400;
+  font-size: 21px;
+  text-align: center;
+  color: #fff;
+  border-radius: 18px;
+  width: 66px;
+  height: 66px;
+  background-color: #252b38;
 }
 
-.item-1 {
-    padding: 25px;
-    background-color: burlywood;
+.button-orange {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background-color: #d9781f;
 }
 
-.item-2 {
-    padding: 25px;
-    background-color: #0c5460;
+.button-gray {
+  background: linear-gradient(134.24deg, #465262 15.47%, #626b7c 94.71%);
 }
 
-.item-3 {
-    padding: 25px;
-    background-color: #00c853;
-}
-
-.item-4 {
-    padding: 25px;
-    background-color: sienna;
-}
-
-.item-5 {
-    padding: 25px;
-    background-color: #4b3e63;
-}
-
-.item-6 {
-    padding: 25px;
-    background-color: #000044;
+.button-zero {
+  width: 143px;
 }

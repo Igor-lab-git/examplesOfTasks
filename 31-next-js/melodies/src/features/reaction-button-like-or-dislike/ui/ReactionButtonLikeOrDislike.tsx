@@ -1,8 +1,10 @@
 "use client";
-import { useState } from 'react'
+import {useState} from 'react'
 import useToggleReactionTrack from '../model/useToggleReactionTrack';
-import { ButtonLikeOrDislike } from "@/shared/ui/ButtonLikeOrDislike";
-import { TTypeReaction } from '@/shared/constants/menuItems-config';
+import {TTypeReaction} from '@/shared/constants/menuItems-config';
+import {BaseButton} from "@/shared";
+import IconLikeOrDislike from "@/shared/ui";
+import style from "./ReactionButtonLikeOrDislike.module.scss";
 
 export interface IReactionButtonLike {
     trackId: string;
@@ -13,7 +15,7 @@ export interface IReactionButtonLike {
     iconLikeOn?: string;
     stylePopupButton?: string;
     typeReactionButton: TTypeReaction;
-};
+}
 
 const ReactionButtonLikeOrDislike = ({
     trackId,
@@ -44,22 +46,22 @@ const ReactionButtonLikeOrDislike = ({
     // console.log(isLoading, isSuccess, "ReactionButtonLike")
     return (
         <>
-            <button
-                className={`${stylePopupButton}`}
+            <BaseButton
+                className={`${stylePopupButton} ${style.reactionButton}`}
                 type={"button"}
                 title={"like or dislike"}
                 aria-label="like a track"
                 onClick={handleToggleLike}>
-                <ButtonLikeOrDislike
+                <IconLikeOrDislike
                     istActiveButton={istActiveButton}
                     iconLikeOff={iconLikeOff}
                     iconLikeOn={iconLikeOn}
                     typeReactionButton={typeReactionButton}
-                    isContextMenu={isContextMenu} />
+                    isContextMenu={isContextMenu}/>
                 {isContextMenu && (
                     <span>{label}</span>
                 )}
-            </button>
+            </BaseButton>
         </>
 
     )

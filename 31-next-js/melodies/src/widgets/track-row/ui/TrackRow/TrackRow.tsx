@@ -1,11 +1,13 @@
 "use client";
-import {ReactNode, useState} from "react";
+import {ReactNode, useEffect, useState} from "react";
 import TrackCard from "@/entities/track-card";
 import {ITrack} from "@/shared/lib/store/types/tracksPublic";
 import TrackReleaseDate from "@/widgets/track-row/ui/TrackReleaseDate/TrackReleaseDate";
 import TrackDuration from "@/widgets/track-row/ui/TrackDuration/TrackDuration";
 import {PlayPauseButton} from "@/features";
 import style from "./Track.module.scss";
+import {useAppSelector} from "@/shared/lib/store/hooks/hooks";
+import {selectModalIsOpen} from "@/shared/lib/store/reducers/modalDetailSlice";
 
 interface ITrackComponent {
     track: ITrack;
@@ -17,6 +19,13 @@ interface ITrackComponent {
 
 const TrackRow = ({track, queue, trackNumber, likeButton, trackContextMenu}: ITrackComponent) => {
     const [isHove, setHover] = useState(false);
+    const isOpenModal = useAppSelector(selectModalIsOpen);
+
+    useEffect(() => {
+        if (isOpenModal) {
+            setHover(false)
+        }
+    }, [isOpenModal]);
 
     return (
         <li
@@ -42,7 +51,7 @@ const TrackRow = ({track, queue, trackNumber, likeButton, trackContextMenu}: ITr
                         {likeButton}
                     </div>
                     {isHove ? (
-                        <div>
+                        <div className={style.trackContextMenuWrapper}>
                             {trackContextMenu}
                         </div>
                     ) : (

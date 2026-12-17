@@ -7,9 +7,9 @@ interface IButtonLikeOrDislike {
     iconLikeOn?: string;
     isContextMenu?: boolean;
     typeReactionButton?: TTypeReaction
-};
+}
 
-const ButtonLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, iconLikeOn, typeReactionButton }: IButtonLikeOrDislike) => {
+const IconLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, iconLikeOn, typeReactionButton }: IButtonLikeOrDislike) => {
 
     if (isContextMenu && iconLikeOff && iconLikeOn && typeReactionButton === "like") {
         return (
@@ -46,4 +46,4 @@ const ButtonLikeOrDislike = ({ istActiveButton, isContextMenu, iconLikeOff, icon
     )
 };
 
-export default ButtonLikeOrDislike;
+export default IconLikeOrDislike;
