@@ -40,6 +40,9 @@
 //   return res.json();
 // }
 // ts
+
+
+
 // // useAuth.ts — ТОЛЬКО логика
 // import { useState } from "react";
 // import { loginSchema, registerSchema } from "./schema";
@@ -70,6 +73,9 @@
 
 //   return { submit, loading, errors };
 // }
+
+
+
 // tsx
 // // LoginForm.tsx — ТОЛЬКО рендер
 // export function LoginForm({ onSubmit }: { onSubmit: (data: FormData) => void }) {
@@ -93,6 +99,9 @@
 //     </form>
 //   );
 // }
+
+
+//====================================
 // S: валидация → schema.ts, запрос → api.ts, логика → useAuth, рендер → формы. У каждого — одна причина для изменения.
 
 // O — Open/Closed
@@ -139,6 +148,8 @@
 // }
 // O: новый режим → новый компонент. LoginForm и RegisterForm не трогаем. AuthPage — добавили одну строку.
 
+
+//========================
 // L — Liskov Substitution
 // Было (плохо): LoginForm жёстко вызывает /api/login и редиректит на /history.
 
@@ -163,7 +174,9 @@
 // <LoginForm onSubmit={(fd) => adminLoginApi(...).then(() => router.push("/admin"))} />
 // L: LoginForm подставляется везде — не ломает ожидания. Поведение зависит от onSubmit, не от внутреннего кода формы.
 
-// I — Interface Segregation
+
+// ==========================
+// I — Interface Segregation-- Разделение интерфейсов
 // Было (плохо): один IAuthState с user, message, success, error — форма использует только error.
 
 // Стало (хорошо): каждый хук/компонент — свой минимальный тип.
@@ -188,7 +201,9 @@
 // }
 // I: LoginForm принимает только onSubmit — не user, не message, не success. Каждый тип — минимальный.
 
-// D — Dependency Inversion
+
+// ========================
+// D — Dependency Inversion---Инверсия зависимостей
 // Было (плохо): LoginForm сам вызывает fetch('/api/login').
 
 // Стало (хорошо): fetch — в api.ts, UI получает данные через хук/пропс.

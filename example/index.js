@@ -107,3 +107,8 @@ Array.from(listButtons).forEach((button) => {
     }
   });
 });
+
+
+const blob = new ArrayBuffer(16);
+
+console.log(blob);
